@@ -105,3 +105,16 @@ and Lara walks. 0 sound gaps, `miss_total` 0 (sound counted on a dummy device).
 stop, 59.81 to 59.82 VBlanks a second in every minute, 0 sound gaps, the device took 1800 s of sound in 1800 s, `miss_total` 0, at most 187 MB. Lara
 walks and turns near the start of The Great Wall; an animal killed her after 28 minutes and the run ended on the Game Over screen. An earlier run
 with wider walks met it after about 16 minutes. About 2 million instructions were interpreted in the 30 minutes.
+
+## End of The Great Wall, Venice, music (2026-12-28, JARVIS, measure build)
+
+`tools/run/route_end.py`: New Game, then Lara is moved to the finish square (room 65, read from `DATA/WALL.PSX` by `tools/run/level.py`) by a memory
+write: a shortcut of the test, not the player's walk (her item found at 0x8019cf64, room number 28 bytes before her position). The statistics of
+The Great Wall, the save screen, the loading and Venice follow (pictures looked at; `VENICE.PSX` was not caught by the drive-position check, which
+reported a failure for that alone). The console's level-skip moves did not take in the tries made by script.
+
+`tools/run/music.py`: at the main menu the CD plays audio track 60; 10 s of the CD input equal the disc's samples times 1.5625 (the CD volume the game
+sets, loud peaks stopping at full scale) for 99.47 % of them; the rest are the last 50 ms.
+
+The game's own control screen (Control Method 1): L2 flare, R2 step, L1 look, R1 walk, Triangle weapon, Square jump, Circle roll, Cross action.
+

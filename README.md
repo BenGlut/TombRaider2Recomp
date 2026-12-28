@@ -1,18 +1,61 @@
 <h1 align="center">Tomb Raider II Recompiled</h1>
 
 <p align="center">
-  <b>The 1997 PlayStation adventure, running as a native program on your computer.</b><br>
-  The music of the disc, no BIOS to find. Built from <i>your own</i> disc.
+  <b>Lara Croft's second adventure, PlayStation version, running as a native program on your computer.</b><br>
+  Original speed, the music of the disc, no BIOS to find. Built from <i>your own</i> disc.
+</p>
+
+<p align="center">
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-2/"><img src="docs/readme/site.svg" width="460" alt="Visit the game page: videos, features and install guide"></a>
+</p>
+
+<p align="center">
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-2/install/macos/"><img src="docs/readme/macos.svg" height="44" alt="Install on macOS"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-2/install/windows/"><img src="docs/readme/windows.svg" height="44" alt="Install on Windows"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-2/install/linux/"><img src="docs/readme/linux.svg" height="44" alt="Install on Linux"></a>
+  <a href="https://discord.gg/Ad9BwSzctP"><img src="docs/readme/discord.svg" height="44" alt="Join the Discord"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/BenGlut/TombRaider2Recomp/releases/latest"><img src="https://img.shields.io/github/v/release/BenGlut/TombRaider2Recomp?label=version&color=3fa37a" alt="Latest version"></a>
+  <a href="https://github.com/BenGlut/TombRaider2Recomp/releases"><img src="https://img.shields.io/github/downloads/BenGlut/TombRaider2Recomp/total?color=555" alt="Downloads"></a>
+</p>
+
+<p align="center">
+  <img src="docs/readme/hero.webp" alt="Lara Croft runs in the first level. A line moves across the picture: the resolution of the console on its left, the recompiled game on its right" width="760">
+</p>
+
+<p align="center"><sub>Recorded from this port, 30 pictures a second as on the console. Left of the line: the resolution of the console. Right: the recompiled game, 4x.</sub></p>
+
+<div align="center">
+
+| <img src="docs/readme/start.svg" width="36" height="36" alt=""> | <img src="docs/readme/resolution.svg" width="36" height="36" alt=""> | <img src="docs/readme/speed.svg" width="36" height="36" alt=""> | <img src="docs/readme/played.svg" width="36" height="36" alt=""> |
+|:---:|:---:|:---:|:---:|
+| **No BIOS to find** | **High resolution** | **Original speed** | **Music from your disc** |
+
+</div>
+
+<p align="center">
+  The guide in your language:
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-2/">English</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/fr/games/tomb-raider-2/">Français</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/de/games/tomb-raider-2/">Deutsch</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/es/games/tomb-raider-2/">Español</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/it/games/tomb-raider-2/">Italiano</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/pt/games/tomb-raider-2/">Português</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/pl/games/tomb-raider-2/">Polski</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ru/games/tomb-raider-2/">Русский</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/zh/games/tomb-raider-2/">中文</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ja/games/tomb-raider-2/">日本語</a>
 </p>
 
 > [!IMPORTANT]
 > **You need your own copy of the game.** This project contains no game code or data from the disc. The game is built on your computer from your
 > disc image.
 
-**Languages in the game:** 🇬🇧 English
-
 ## Contents
 
+- [What it looks like](#what-it-looks-like)
 - [What works](#what-works)
 - [Play in four steps](#play-in-four-steps)
 - [Controls](#controls)
@@ -20,20 +63,29 @@
 - For developers: [build from source](#build-from-source), [framework](#framework), [repository layout](#repository-layout)
 - [Credits](#credits), [license](#license) and [legal](#legal)
 
+## What it looks like
+
+| | | |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/title.jpg" alt="The title menu of Tomb Raider II"> | <img src="docs/screenshots/wall.jpg" alt="Lara at the start of the Great Wall"> | <img src="docs/screenshots/inventory.jpg" alt="The inventory"> |
+| <img src="docs/screenshots/home.jpg" alt="Lara on the assault course of her house"> | <img src="docs/screenshots/statistics.jpg" alt="The statistics of the Great Wall"> | <img src="docs/screenshots/venice.jpg" alt="Lara in Venice, the second level"> |
+
+<p align="center"><sub>Pictures from this port, at four times the console's resolution.</sub></p>
+
 ## What works
 
-| | |
-|---|---|
-| **Levels** | New Game reaches the first level, The Great Wall, and Lara moves. No level was played to its end. The rest of the game is not tested |
-| **Speed** | The speed of the American console, measured during 30 minutes in the first level on a Mac mini |
-| **Sound** | Music from the disc's own tracks and sound effects; no gap in those 30 minutes |
-| **Memory card** | A game saved from the inventory, then loaded after a restart |
-| **HD textures** | Not in this version: they come in 0.2.0 |
-| **BIOS** | None to find: the free OpenBIOS is built in |
+| | | |
+|---|---|---|
+| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Levels** | The Great Wall was walked by a script. To test its end, Lara was moved to the exit by a memory write (not a player's walk): the statistics, the save screen, the loading and Venice follow. No level was played through, and the other levels are not tested |
+| <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | The original speed of the American disc (60 fields a second), measured during 30 minutes in the first level on a Mac mini |
+| <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **Sound** | Music from the disc's own tracks, at the volume the game sets, and sound effects; no gap in those 30 minutes |
+| <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **Memory card** | A game saved from the inventory, then loaded after a restart |
+| <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Languages** | The American disc, in English. The French disc is not supported yet |
+| <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS is built in |
 
 This is an **early version**. A script played it on macOS (Apple Silicon); no person has played it yet, and a real controller, Windows and Linux
-are not tested. [NOTES.md](NOTES.md) has every check with its figures. Tell us how far you get:
-[open an issue](https://github.com/BenGlut/TombRaider2Recomp/issues) with your system and the place in the game.
+are not tested. HD textures are not in this version: they are planned for 0.2.0. [NOTES.md](NOTES.md) has every check with its figures. Tell us how
+far you get: [open an issue](https://github.com/BenGlut/TombRaider2Recomp/issues) with your system and the place in the game.
 
 ## Play in four steps
 
@@ -94,7 +146,8 @@ The buttons of the original pad, on the keyboard, with the game's first control 
 | Circle | `S` | Roll |
 | Triangle | `A` | Draw or put away the weapons |
 | L1 / R1 | `Q` / `W` | Look around; walk |
-| L2 / R2 | `E` / `R` | Step to the side |
+| L2 | `E` | Light a flare |
+| R2 | `R` | Step to the side, with Left or Right |
 | Select | Right `Shift` | Open the inventory and the save passport |
 
 Every key can be changed in the launcher's **Controller** page. At the title screen press Cross. In the main menu, the passport opens on **Load
@@ -174,3 +227,15 @@ saves.
 
 This is an unofficial fan project, not affiliated with or endorsed by the owners of Tomb Raider II. Names and pictures belong to their owners.
 No game data is distributed here: use a disc you own, and keep the built game for yourself.
+
+<!-- retcomm-readme-raid -->
+---
+
+<p align="center">
+  <sub><b>R.A.I.D. — Retro AI Development</b> · a Discord for AI-assisted retro reverse-engineering, decomp &amp; recomp</sub>
+</p>
+
+<p align="center">
+  <a href="https://discord.gg/Ad9BwSzctP"><img src=".github/raid-discord.png" alt="Join the Retro AI Development (R.A.I.D.) Discord" width="200"></a>
+</p>
+<!-- /retcomm-readme-raid -->
