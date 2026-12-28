@@ -38,9 +38,26 @@ Read on the American disc (`tools/study/ls_disc.py`, `scan_code.py`, `mipsdis.py
 - Seen in the pictures: Eidos logo, `MAIN.EXE`'s title screen, the intro film, copyright screen, main menu, Lara's Home loading
   screen, then Lara standing in the level (the later presses of START only toggle `Paused`). Drawing not compared with a console.
 - `guest instructions`: native 2,609,871,044, interpreted 1,954,764,868 (42.8 %). `TOMB2.EXE`'s entry is reached at VBlank 8075;
-  until then `MAIN.EXE`'s title screen waits for a press and runs from RAM. How much is interpreted after the entry is not measured.
-- Not tried: sound and music, moving in the level, save and load.
+  until then `MAIN.EXE`'s title screen waits for a press and runs from RAM. In a level nothing more is interpreted (below).
 - French disc (same shape): `exe = disc/SLES_007.19`, its own seeds.
+
+## New game, save and load (2026-12-28, SKYNET, hidden window)
+
+`tools/run/walk.py` routes; sound goes to a dummy driver, so it is counted, not heard.
+
+- The way: `MAIN.EXE`'s title takes CROSS, not START; START skips the films; the main menu opens on Lara's Home; the passport
+  is one LEFT; it opens on Load Game, RIGHT is New Game. In a level SELECT opens the inventory, DOWN the options ring; the
+  passport there has Save Game one RIGHT. "Are you sure?" starts on No.
+- New Game: intro film, The Great Wall, Lara walks, the inventory opens. The save is written: the card holds `BASLUS-00437TOMB2`.
+- After a cold start, Load Game lists The Great Wall, Current Position; it brings Lara back into the level.
+- In the loaded level, between two readings 2800 VBlanks apart: interpreted instructions 424,564,754 and 424,564,754 (no more),
+  `miss_total` 0, CD state 0x82 (playing), 1,358,102 more audible CD samples, 0 underruns.
+
+The load route:
+
+```bash
+tools/run/run.sh build-release tools/run/walk.py "1500 CROSS 600 START 600 START 600 1200 LEFT 200 CROSS 200 CROSS 300 CROSS 300 CROSS 900 900 sound UP:120 200 1800 sound"
+```
 
 ## Engine
 
@@ -49,7 +66,7 @@ Read on the American disc (`tools/study/ls_disc.py`, `scan_code.py`, `mipsdis.py
   Tomb Raider II is not measured. The commit is in the local submodule only (branch `tomb-raider-ii-20261228`); the committed
   submodule still names the pin.
 
-## Saves, music, films (read on the disc; not seen running)
+## Saves, music, films (read on the disc)
 
 - Memory card through the BIOS files (`bu00:`, `_bu_init`). The save's file name is not in the program or the script as plain text.
 - Music: 60 audio tracks (2 to 61), no XA music file on the disc.
