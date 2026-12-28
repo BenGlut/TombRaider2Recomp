@@ -4,4 +4,4 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 
 ## 0.0.1 - not released
 
-- Project folder and settings. Nothing was built or played.
+- American disc built from source on macOS: title, New Game, the first level with CD music, save and load after a restart.
