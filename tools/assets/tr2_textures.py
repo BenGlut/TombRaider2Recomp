@@ -4,7 +4,10 @@ A level file DATA/*.PSX holds its sound samples, then the level: somewhere in it
 colours, stored as the game sends them to the video memory: 64 x 256 words), a u16 count of palettes, the palettes of 16 colours, and after them
 the tables of 16-byte records, as in the first Tomb Raider:
   a face of the level or of a model: (u0 v0, palette) (u1 v1, page) (u2 v2, -) (u3 v3, kind); a triangle's fourth pair means nothing,
-  a sprite:                          (left top right bottom, four s16) (palette, page) (u0 v0 u1 v1)."""
+  a sprite:                          (left top right bottom, four s16) (palette, page) (u0 v0 u1 v1).
+
+The full screen pictures (PIX/*.RAW, PIXUS/*.RAW: title, legal text, loading, credits) are packed; unpack() is the game's own routine
+(TOMB2.EXE, 0x63720) and gives 384 x 256 dots of 15 bits, of which the screen shows the 240 lines from the ninth."""
 import collections, os, struct
 from xxh3 import xxh3
 
@@ -107,4 +110,58 @@ def textures(disc, progress=lambda done, total: None):
                     name = 'texupload-P4-%s-%016X-64x256-%d-%d-%dx%d-P0-%d.png' % (hashes[page], xxh3(cluts[clut * 32:clut * 32 + 2 * (high + 1)]), x, y, w, h, high)
                     colours = [0 if pal[v] == 0 else pal[v] & 0x7fff or 0x8000 for v in index]
                     if any(colours): out[name] = w, h, semi, colours
+    return out
+
+def unpack(src):
+    """the game's picture packing: a stream of bits saying 'a plain byte' or 'bytes seen before', with the bytes in between"""
+    out = bytearray(); at = 0; buf = 0x80000000
+    def byte():
+        nonlocal at
+        at += 1; return src[at - 1]
+    def bit():
+        nonlocal buf
+        if buf == 0x80000000:
+            c = byte(); buf = (c << 25 | 0x01000000) & 0xffffffff; return c >> 7
+        top = buf >> 31; buf = buf << 1 & 0xffffffff; return top
+    bit(); bit()                                                   # the first two bits are not used
+    while True:
+        if not bit(): out.append(byte()); continue
+        far = True
+        if not bit():
+            length = 4 | bit()
+            if bit():
+                length = (length - 1) << 1 | bit()
+                if length == 9:                                    # a run of plain words
+                    n = 0
+                    for _ in range(4): n = n << 1 | bit()
+                    for _ in range((n + 3) * 4): out.append(byte())
+                    continue
+        elif not bit(): length, far = 2, False
+        elif not bit(): length = 3
+        else:
+            length = byte()
+            if not length:
+                if bit(): continue
+                return bytes(out)
+            length += 8
+        high = 0
+        if far and bit():                                          # the high part of the distance
+            high = bit()
+            if bit():
+                high = high << 1 | bit() | 4
+                if not bit(): high = high << 1 | bit()
+            elif not high: high = 2 | bit()
+        distance = high << 8 | byte(); back = len(out) - distance - 1
+        if length & 1: out.append(out[back]); back += 1
+        if distance:
+            for i in range(back, back + (length & ~1), 2): out += bytes((out[i], out[i + 1]))
+        else: out += bytes([out[back]]) * (length & ~1)
+
+SCREEN = 384, 240
+def screens(disc):
+    """-> [(name of the file, the 384 x 240 words the screen shows)]"""
+    out = []; w, h = SCREEN
+    for path in sorted(p for p in disc.files if p.upper().startswith('PIX') and p.upper().endswith('.RAW')):
+        data = unpack(disc.read(path))
+        if len(data) == 2 * w * 256: out.append((path, data[2 * w * 8:2 * w * (8 + h)]))
     return out
