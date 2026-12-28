@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """soak.py <minutes>: from power-on a New Game into The Great Wall, then walking and turning for <minutes> at normal speed, without help.
 Every minute: VBlanks a second, sound gaps, what the sound device took, unknown code, code run by the interpreter, memory; a picture every
-2 minutes (logs/shots). Lara walks with R1 held (she cannot fall from an edge). Fails on a stop, a slow minute, a sound gap or unknown code."""
+2 minutes (logs/shots). Lara walks with R1 held (she cannot fall from an edge) and stays near the start of the level. Fails on a stop, a slow minute, a sound gap or unknown code."""
 import os, random, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from steps import *
@@ -21,9 +21,10 @@ PORT = os.environ.get('TR2_PORT') or '4477'
 GAME = subprocess.check_output(['lsof', '-t', f'-iTCP:{PORT}', '-sTCP:LISTEN'], text=True).split()[0]
 def memory(): return int(subprocess.check_output(['ps', '-o', 'rss=', '-p', GAME], text=True)) // 1024
 def sound():
-    a = call('audio_stats'); h = a['taps'][2]; o = a.get('out', {})
-    return o.get('underruns', 0), h['frames'] / h['rate'], h['audible'], o
-MOVES = [('UP+R1', 90, 6), ('LEFT', 30, 3), ('RIGHT', 30, 3), ('DOWN+R1', 60, 2), ('', 120, 2)]
+    a = call('audio_stats'); taps = {x['name']: x for x in a['taps']}; h = taps['host']; o = a.get('out', {})
+    return o.get('underruns', 0), h['frames'] / h['rate'], taps['spu_out']['audible'], o      # spu_out: what the game makes; 'host' is silent at volume 0
+# Short steps forth and back and turns, to stay near where the level starts: further on, an animal kills her (seen after 16 minutes).
+MOVES = [('UP+R1', 30, 3), ('DOWN+R1', 30, 3), ('LEFT', 30, 4), ('RIGHT', 30, 4), ('L2', 20, 1), ('R2', 20, 1), ('', 120, 2)]
 start = t = time.time(); f = frame(); g0, h0, a0, out = sound(); gaps, heard, audible = g0, h0, a0; rows = []; bad = []; peak = 0
 print('audio at the start:', out, flush=True)
 while time.time() - start < MINUTES * 60:
@@ -32,7 +33,7 @@ while time.time() - start < MINUTES * 60:
     if time.time() - t < 60: continue
     now, f2 = time.time(), frame(); g, h, a, _ = sound(); d = call('dispatch_stats'); mb = memory(); peak = max(peak, mb)
     rate = (f2 - f) / (now - t); rows.append(rate)
-    print(f'minute {len(rows):2d}  {rate:5.2f} VBlanks a second  gaps {g - gaps}  device took {h - heard:5.1f} s of {now - t:5.1f}  audible samples {a - audible}  '
+    print(f'minute {len(rows):2d}  {rate:5.2f} VBlanks a second  gaps {g - gaps}  device took {h - heard:5.1f} s of {now - t:5.1f}  audible game samples {a - audible}  '
           f'unknown {d["miss_total"]}  interpreted {call("dirty_ram_stats").get("insns_run")}  {mb} MB', flush=True)
     if rate < 58: bad.append(f'{rate:.1f} VBlanks a second in minute {len(rows)}')
     if g != gaps: bad.append(f'{g - gaps} sound gaps in minute {len(rows)}')
