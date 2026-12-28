@@ -94,3 +94,9 @@ underruns 0. New Game and saving were not played again on this engine.
 
 The level textures are read from the disc by a tool on the branch `work/hd-textures` (format in its `tools/assets/tr2_textures.py`); the mod was
 compiled once and never measured.
+
+## 0.1.0, the macOS kit as a new player gets it (2026-12-28, JARVIS)
+
+Kit of commit 55d9619 (`shared/mac_kit.sh`, 56 MB, SHA-256 5e6002e0..., audit OK). `tools/run/kit_trial.sh play`: unzipped into an empty folder, set up
+from the disc in 95 s (259 MB built), New Game, The Great Wall, the save written (`BASLUS-00437TOMB2` on the card), a new start, the save loaded
+and Lara walks. 0 sound gaps, `miss_total` 0 (sound counted on a dummy device).
