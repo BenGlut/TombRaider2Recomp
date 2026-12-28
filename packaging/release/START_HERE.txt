@@ -2,8 +2,11 @@ Tomb Raider II Recompiled @VERSION@
 
 1. Open Tomb_Raider_II (Tomb_Raider_II.exe on Windows).
 2. In the setup window, click "Browse Disc" and choose the .cue file of your own
-   Tomb Raider II disc, SLUS-00437.
+   Tomb Raider II disc, USA (NTSC), SLUS-00437, with all its .bin files beside it.
 3. Click "Generate & rebuild" and wait. The game is built on your computer.
+4. Click "Confirm BIOS and Disc", then PLAY.
+
+In the game, cross selects. To start: the passport, then right to "New Game".
 
 No game disc, game code or retail BIOS is included. OpenBIOS is bundled.
 Your memory cards are inside this folder, in saves or in build-release/saves.
