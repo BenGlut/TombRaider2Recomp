@@ -82,6 +82,18 @@ pad = "R1"
 action = "Walk"
 
 [[controls]]
+pad = "L1"
+action = "Look around"
+
+[[controls]]
+pad = "L2"
+action = "Light a flare"
+
+[[controls]]
+pad = "R2"
+action = "Step to the side, with Left or Right"
+
+[[controls]]
 pad = "Select"
 action = "Inventory"
 

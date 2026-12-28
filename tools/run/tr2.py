@@ -20,7 +20,7 @@ def large(name):
     if not r.get('ok'): print(f'no large picture of {name}: {r.get("error")}')
 def to_menu(): connect(); go('1500 CROSS 600 START 600 START 600 1200')
 def to_level(): to_menu(); go('LEFT 200 CROSS 200 RIGHT 200 CROSS 600 START 900 900')       # New Game: The Great Wall
-def to_home(): to_menu(); go('CROSS 200 CROSS 600 START 900 900')                          # the menu opens on Lara's Home: open it, then choose it
+def to_home(): to_menu(); go('CROSS 200 CROSS 1800')                                       # the menu opens on Lara's Home: open it, then choose it
 def ask(cmd, **kw):
     r = call(cmd, **kw)
     if not r.get('ok'): fail(f'{cmd}: {r}')
