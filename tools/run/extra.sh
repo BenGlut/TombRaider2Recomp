@@ -13,5 +13,5 @@ for d in frames console; do mkdir -p logs/film-hero/$d-jpg; sips -s format jpeg 
 NOCONSOLE=1 IR=4x PSX_X_DEBUG_PAUSE=1 TAKE="-:60 UP:150 LEFT:30 UP:120 UP+SQUARE:40 UP:60 RIGHT:45 UP:150 -:30 LEFT:40 UP:120 -:45" $B tools/run/film.py home "$W/logs/film-home" > logs/film-home.txt 2>&1 || rc=1
 grep -E "unknown|FAIL|samples" logs/film-home.txt
 mkdir -p logs/film-home/jpg; sips -s format jpeg -s formatOptions 92 logs/film-home/frames/*.png --out logs/film-home/jpg >/dev/null 2>&1 && rm -rf logs/film-home/frames
-IR=4x $B tools/run/route_end.py > logs/end.txt 2>&1 || rc=1; grep -E "try |skipped|FAIL|ROUTE" logs/end.txt; cp -R logs/shots logs/end-shots
+IR=4x $B tools/run/route_end.py > logs/end.txt 2>&1 || rc=1; grep -E "finish|candidate|moved|press|FAIL|ROUTE" logs/end.txt | head -40; cp -R logs/shots logs/end-shots
 exit $rc
