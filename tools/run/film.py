@@ -32,10 +32,19 @@ for keys, n in TAKE:
 state('load'); first = tap()
 for keys, n in TAKE: put(1, keys); ask('step', frames=n // 2 * 2, wait=True)
 last = tap(); ask('audio_wav', path=f'{D}/sound.wav', tap=0, start=str(first), count=str(last - first)); put(1)
+# the same take a third time at the resolution of the console, for the picture that compares the two
+if EVERY == 1:
+    os.makedirs(f'{D}/console'); r = ask('video_set', internal_resolution=1)
+    if r.get('applied_internal_resolution') != 1 or r.get('restart_pending'): fail(f'the resolution did not change while running: {r}')
+    state('load'); again = 0
+    for keys, n in TAKE:
+        put(1, keys)
+        for _ in range(n // 2): ask('step', frames=2, wait=True); ask('screenshot_file', path=f'{D}/console/f{again:04d}.png'); again += 1
+    put(1)
 miss = call('dispatch_stats').get('miss_total')
 open(f'{D}/take.txt', 'w').write(f'''Tomb Raider II (USA, SLUS-00437), {dict(wall="The Great Wall", home="Lara's Home")[SCENE]}
 pictures: {pictures}, one every second VBlank, 30 a second
-internal resolution: {os.environ.get('IR', 'native')}
+internal resolution: {os.environ.get('IR', 'native')} (frames/); the same take at the console's resolution in console/
 sound: 44100 Hz stereo, {last - first} samples ({(last - first) / 44100:.2f} s), the same buttons played again from the same save state
 played by a script, not a person, buttons only
 unknown dispatches: {miss}
