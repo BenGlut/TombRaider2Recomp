@@ -1,5 +1,5 @@
 import json, socket, sys
-def call(cmd, tcp_port=4477, **kw):  # 'port' is a server field (pad port), not the TCP port
+def call(cmd, tcp_port=int(__import__('os').environ.get('TR2_PORT') or 4477), **kw):  # 'port' is a server field (pad port), not the TCP port
     kw['cmd'] = cmd
     import time
     for attempt in range(20):  # the server is pumped by the game loop: retry a refused connect
