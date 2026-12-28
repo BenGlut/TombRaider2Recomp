@@ -100,3 +100,8 @@ compiled once and never measured.
 Kit of commit 55d9619 (`shared/mac_kit.sh`, 56 MB, SHA-256 5e6002e0..., audit OK). `tools/run/kit_trial.sh play`: unzipped into an empty folder, set up
 from the disc in 95 s (259 MB built), New Game, The Great Wall, the save written (`BASLUS-00437TOMB2` on the card), a new start, the save loaded
 and Lara walks. 0 sound gaps, `miss_total` 0 (sound counted on a dummy device).
+
+`tools/run/kit_trial.sh soak` (BB8, the same kit, a new player's video settings, the computer's sound device at volume 0): 30.0 minutes without a
+stop, 59.81 to 59.82 VBlanks a second in every minute, 0 sound gaps, the device took 1800 s of sound in 1800 s, `miss_total` 0, at most 187 MB. Lara
+walks and turns near the start of The Great Wall; an animal killed her after 28 minutes and the run ended on the Game Over screen. An earlier run
+with wider walks met it after about 16 minutes. About 2 million instructions were interpreted in the 30 minutes.

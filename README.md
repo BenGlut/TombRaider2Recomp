@@ -25,7 +25,8 @@
 | | |
 |---|---|
 | **Levels** | New Game reaches the first level, The Great Wall, and Lara moves. No level was played to its end. The rest of the game is not tested |
-| **Sound** | Music from the disc's own tracks and sound effects |
+| **Speed** | The speed of the American console, measured during 30 minutes in the first level on a Mac mini |
+| **Sound** | Music from the disc's own tracks and sound effects; no gap in those 30 minutes |
 | **Memory card** | A game saved from the inventory, then loaded after a restart |
 | **HD textures** | Not in this version: they come in 0.2.0 |
 | **BIOS** | None to find: the free OpenBIOS is built in |

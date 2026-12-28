@@ -27,9 +27,9 @@ windows = []
 linux = ["cmake", "ninja", "python3 (3.11 or newer)", "gcc/g++ or clang"]
 
 [build]
-time = ""
-memory = ""
-measured_on = ""
+time = "about 2 minutes"
+memory = "about 200 MB while playing"
+measured_on = "Mac mini M4"
 
 [systems]
 macos = "script played (Apple Silicon)"
@@ -41,8 +41,8 @@ area = "First level (The Great Wall)"
 state = "Starts and Lara moves; not played to its end"
 
 [[status]]
-area = "Sound and CD music"
-state = "Counted by the script"
+area = "Speed and sound"
+state = "30 minutes in the first level: full speed, no sound gap"
 
 [[status]]
 area = "Memory card"
