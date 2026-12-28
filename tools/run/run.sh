@@ -8,7 +8,10 @@
 source "$(dirname "$0")/env.sh"; DIR="$1"; SCRIPT="$2"; shift 2; rm -rf logs/shots logs/walk; mkdir -p logs/shots saves-test
 # PLAYER_VIDEO=1: a new player's video settings, for the measures of a kit. SOUND=real: the computer's sound device with the volume at 0.
 export PSX_VSYNC=0 PSX_X_INPUT_INJECT_FULL=1 SDL_AUDIO_DRIVER=dummy SDL_AUDIODRIVER=dummy PSX_DEBUG_SERVER=1
-[ -n "${PLAYER_VIDEO:-}" ] || export PSX_INTERNAL_RESOLUTION=native PSX_SUPERSAMPLE=1.0 PSX_AA_MODE=off
+if [ -z "${PLAYER_VIDEO:-}" ]; then          # IR=4x: draw at four times the console's resolution (film, pictures)
+  export PSX_INTERNAL_RESOLUTION="${IR:-native}" PSX_AA_MODE=off
+  [ -n "${IR:-}" ] || export PSX_SUPERSAMPLE=1.0
+fi
 export TR2_PORT="${TR2_PORT:-4477}"
 listening() { lsof -nP -iTCP:$TR2_PORT -sTCP:LISTEN >/dev/null 2>&1; }
 listening && { echo "port $TR2_PORT is in use"; exit 1; }
