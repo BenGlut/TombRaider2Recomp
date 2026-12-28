@@ -4,11 +4,13 @@
 name = "Tomb Raider II"
 id = "SLUS-00437"
 players = 1
-exe = "disc/SLUS_004.37"
+# The program compiled ahead is the game, TOMB2.EXE, not the disc's boot program: SLUS_004.37 is a
+# loader that starts MAIN.EXE, which starts TOMB2.EXE (NOTES.md, "Code"). Those two run from RAM.
+exe = "disc/TOMB2.EXE"
 disc = "disc/game.cue"  # placeholder; the launcher stores the player's own disc in user settings
-load_address = "0x80010000"
-entry_pc = "0x80013D6C"
-text_size = "0x00005800"
+load_address = "0x00010000"
+entry_pc = "0x00074FD0"
+text_size = "0x0007A000"
 stack_base = "0x801FFFF0"
 
 # Digests are for data Track 01 (first BINARY FILE / TRACK 01).
@@ -16,8 +18,9 @@ stack_base = "0x801FFFF0"
 out_dir = "disc"
 bin_name = "Tomb Raider II - Starring Lara Croft (USA) (Rev 3) (Track 01).bin"
 cue_name = "Tomb Raider II - Starring Lara Croft (USA) (Rev 3).cue"
-boot_exe = "SLUS_004.37"
-known_boot_sha256 = ["73f1640ef5c6c1c0c0e2d453420cbed5603895ddde4ebec3ee7dcab786712add"]
+# The engine's name for the program compiled ahead: it must be that of [game] exe (generated file names).
+boot_exe = "TOMB2.EXE"
+known_boot_sha256 = ["112c06297398ce7ad977f597e166210734b43ddacc34aa95610eb4f05c2f83e9"]
 known_sizes = [297151680]
 known_md5 = [
   "93a2c07c3e0595721dffd514487ceccf",
@@ -38,8 +41,8 @@ strict = true
 window_title = "Tomb Raider II Recompiled"
 memcard_dir = "saves"
 overlay_cache = true
-# TOMB2.EXE (the game, loaded by MAIN.EXE with BIOS LoadExec) lands at 0x10000, inside the boot
-# loader's text (0x80010000 + 0x5800): read in its PS-X EXE header (NOTES.md, "Code").
+# MAIN.EXE (0x80018000) lies inside the static program's range (0x10000 + 0x7A000): without this
+# floor it would not be eligible for the overlay cache.
 overlay_region_floor = "0x10000"
 
 [video]

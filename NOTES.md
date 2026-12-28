@@ -26,17 +26,28 @@ Read on the American disc (`tools/study/ls_disc.py`, `scan_code.py`, `mipsdis.py
   `Lara's Home` selected. No level was entered. Sound was not measured.
 - `dirty_ram_stats`: 2,366,292,428 instructions run by the interpreter: the game itself was not compiled (no KUSEG shard built at run time).
 
-## Compiled ahead: `TOMB2.EXE` (queued, not proven yet)
+## Compiled ahead: `TOMB2.EXE` (2026-12-28, SKYNET): a level is reached
 
-- `[game] exe = disc/TOMB2.EXE` (0x00010000), extracted by `prepare_disc.extra_files`; the disc still boots the loader, and the engine's
-  text guard compares the bytes in RAM, so the loader and `MAIN.EXE` run interpreted. `seeds/ghidra_funcs.txt`: the JAL targets of `TOMB2.EXE`.
-- To watch: the engine latches "game started" at the game's entry, so `MAIN.EXE` runs under the boot speed-up: are its pictures still right?
+- `[game] exe = disc/TOMB2.EXE` (0x00010000) and `[prepare_disc] boot_exe = "TOMB2.EXE"`: the engine names the generated files
+  after `boot_exe`, so it, `CMakeLists.txt` and `codegen_setup.c` must all name the program compiled ahead (`build.sh` checks it).
+  `known_boot_sha256` is now the hash of `TOMB2.EXE`, the game itself rather than the loader.
+- The disc still boots the loader; the engine's text guard compares the bytes in RAM, so the loader and `MAIN.EXE` run interpreted.
+  `seeds/ghidra_funcs.txt`: the JAL targets of `TOMB2.EXE` (2019 functions).
+- `first_run.py`, exit 0: 42 pictures (37 different), `dispatch_stats` miss_total 0, segment_miss_total 148 (19 addresses, not
+  looked at). 81.8 VBlanks a second in a hidden window: not a published speed.
+- Seen in the pictures: Eidos logo, `MAIN.EXE`'s title screen, the intro film, copyright screen, main menu, Lara's Home loading
+  screen, then Lara standing in the level (the later presses of START only toggle `Paused`). Drawing not compared with a console.
+- `guest instructions`: native 2,609,871,044, interpreted 1,954,764,868 (42.8 %). `TOMB2.EXE`'s entry is reached at VBlank 8075;
+  until then `MAIN.EXE`'s title screen waits for a press and runs from RAM. How much is interpreted after the entry is not measured.
+- Not tried: sound and music, moving in the level, save and load.
 - French disc (same shape): `exe = disc/SLES_007.19`, its own seeds.
 
 ## Engine
 
-- `psxrecomp` carries one commit over the pin, from the Tomb Raider 1 project: GetlocP names the track and index under the head when the
-  drive is stopped. Without it Tomb Raider waits on a black screen after Start Game and its CD music never starts (proven on Tomb Raider 1).
+- The builds use one commit over the pin, from the Tomb Raider 1 project: GetlocP names the track and index under the head when the
+  drive is stopped. Without it Tomb Raider I waits on a black screen after Start Game and its CD music never starts. Its effect on
+  Tomb Raider II is not measured. The commit is in the local submodule only (branch `tomb-raider-ii-20261228`); the committed
+  submodule still names the pin.
 
 ## Saves, music, films (read on the disc; not seen running)
 

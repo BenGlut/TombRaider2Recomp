@@ -39,8 +39,8 @@ psxrecomp_add_game_runtime(psx-runtime
     APP_ICON "${CMAKE_CURRENT_SOURCE_DIR}/assets/psxrecomp.ico"
     # The overlay entry must stay before CODEGEN_SETUP_SOURCES (multi-value).
     ${_overlays}
-    GEN_MARKER "generated/SLUS_004.37_dispatch.c"
-    GEN_FULL_GLOB "generated/SLUS_004.37_full_*.c"
+    GEN_MARKER "generated/TOMB2.EXE_dispatch.c"
+    GEN_FULL_GLOB "generated/TOMB2.EXE_full_*.c"
     CODEGEN_SETUP_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/codegen_setup.c"
 )
 
