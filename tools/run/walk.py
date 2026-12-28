@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """walk.py "<steps>": press what the steps say and take a picture after each; for finding the way through a menu whose memory is not known.
 Steps: a number = wait that many frames; START, SELECT, CROSS, DOWN, UP, LEFT, RIGHT, TRIANGLE, SQUARE, CIRCLE = press on pad 1 (START@2: on pad 2; UP:120: held 120 frames);
-ram:<name> = keep the 2 MB of memory in logs/ram/<name>.bin (stays on this computer, never in a commit); sound = print the CD state, the sound figures, the interpreted instructions and the unknown calls. Pictures in logs/walk."""
+ram:<name> = keep the 2 MB of memory in logs/ram/<name>.bin (stays on this computer, never in a commit); hd = print the HD pack counters; sound = print the CD state, the sound figures, the interpreted instructions and the unknown calls. Pictures in logs/walk."""
 import os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from dbg import call, frames, picture
@@ -19,10 +19,11 @@ for i, s in enumerate(sys.argv[1].split()):
     elif s.startswith('ram:'):
         with open(f'{W}/logs/ram/{s[4:]}.bin', 'wb') as f:
             for a in range(0, 0x200000, 0x1000): f.write(bytes.fromhex(call('read_ram', addr=hex(0x80000000 + a), len=0x1000)['hex']))
+    elif s == 'hd': h = call('hd_textures'); print('hd', {k: v for k, v in h.items() if k not in ('id', 'ok') and isinstance(v, (bool, int, str))})
     elif s == 'sound':
         cd = call('cdrom_state'); a = call('audio_stats')
         print('cd stat', cd.get('stat'), 'mode', cd.get('mode'), 'sound', [(t['name'], t['audible'], t['peak']) for t in a['taps']], 'underruns', a.get('out', {}).get('underruns'), 'interpreted', call('dirty_ram_stats').get('insns_run'), 'miss_total', call('dispatch_stats').get('miss_total'))
     else:
         b, _, hold = s.partition(':'); b, _, p = b.partition('@'); put(int(p or 1), 0xFFFF & ~(1 << BIT[b])); frames(int(hold or 6)); put(int(p or 1), 0xFFFF); frames(20)
-    if not s.startswith('ram:') and s != 'sound': picture(f'{W}/logs/walk/{i:02d}-{s.replace("@", "-").replace(":", "-")}.png')
+    if not s.startswith('ram:') and s not in ('sound', 'hd'): picture(f'{W}/logs/walk/{i:02d}-{s.replace("@", "-").replace(":", "-")}.png')
     print(i, s, 'frame', call('frame')['frame'], flush=True)
