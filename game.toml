@@ -38,6 +38,9 @@ strict = true
 window_title = "Tomb Raider II Recompiled"
 memcard_dir = "saves"
 overlay_cache = true
+# TOMB2.EXE (the game, loaded by MAIN.EXE with BIOS LoadExec) lands at 0x10000, inside the boot
+# loader's text (0x80010000 + 0x5800): read in its PS-X EXE header (NOTES.md, "Code").
+overlay_region_floor = "0x10000"
 
 [video]
 renderer = "opengl"

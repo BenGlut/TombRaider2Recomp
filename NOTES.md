@@ -10,10 +10,29 @@
 
 ## Code
 
-To be studied: other code files (`tools/study/scan_code.py`), overlays and their load addresses, frame step, pads.
+Read on the American disc (`tools/study/ls_disc.py`, `scan_code.py`, `mipsdis.py`); nothing seen running yet.
 
-- Overlays known ahead go in `aot/overlays.json` (psxrecomp docs/AOT_SHARDING.md); the build takes it when it is there.
-- When one loads below 0x80015800, the end of the program, `[runtime] overlay_region_floor` in `game.toml` has to be lowered to its address.
+- Four files hold code, no other data file does (72 read): the level files `DATA/*.PSX` carry none.
+- `SLUS_004.37` (= `PSX.EXE`): boot loader, 0x80010000, size 0x5800. It starts `MAIN.EXE` with BIOS `Exec`.
+- `MAIN.EXE`: 0x80018000, size 0x37000. It starts `cdrom:\TOMB2.EXE` with BIOS `LoadExec`.
+- `TOMB2.EXE`, the game: size 0x7A000 at 0x00010000, entry 0x00074FD0. It runs without the KSEG0 bit (crt0 and `jal` targets).
+- French disc (SLES-00719): one program, `SLES_007.19`, 0x00010000, size 0x7A800, entry 0x0007519C: the game itself.
+- `overlay_region_floor = "0x10000"` in `game.toml`, because `TOMB2.EXE` loads inside the loader's text.
+
+What follows from it, to be tried:
+
+- As the project is made, only the loader is compiled ahead. `TOMB2.EXE` is left to the engine's overlay compiler at run time (KUSEG
+  shards, psxrecomp `docs/SEGMENT_AWARE_CODE.md` PR E). The ahead-of-time profile only makes KSEG0 shards (`docs/AOT_SHARDING.md`), so
+  `aot/overlays.json` can cover `MAIN.EXE` but not the game.
+- To try: `TOMB2.EXE` as the statically compiled program (`[game] exe`, load 0x00010000) while the disc still boots the loader. The
+  French disc compiles its game statically by nature.
+
+## Saves, music, films (read on the disc; not seen running)
+
+- Memory card through the BIOS files (`bu00:`, `_bu_init`). The save's file name is not in the program or the script as plain text.
+- Music: 60 audio tracks (2 to 61), no XA music file on the disc.
+- `DATA/TOMBPSX.DAT`: the game's script (text XOR 0xA6): level list, films, menu words.
+- Films: `FMV/*.FMV` (named by the script) and `MOVIES/*.STR`.
 
 ## Commands
 
