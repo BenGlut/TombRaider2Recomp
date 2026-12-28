@@ -6,7 +6,7 @@ year = 1997
 serial = "SLUS-00437"
 region = "USA (NTSC)"
 languages = ["en"]
-summary = "Tomb Raider II, from your own disc."
+summary = "Tomb Raider II (PlayStation, 1997) as a native program with its CD music, built from your own disc."
 saves = "saves` / `build-release/saves"
 after_build = ["Confirm BIOS and Disc", "PLAY"]
 
@@ -32,17 +32,29 @@ memory = ""
 measured_on = ""
 
 [systems]
-macos = "first level only, built from source"
+macos = "script played (Apple Silicon)"
 windows = "not tested"
 linux = "not tested"
 
 [[status]]
-area = "Title, New Game, first level, CD music, save and load"
-state = "Played by script on macOS, built from source"
+area = "First level (The Great Wall)"
+state = "Starts and Lara moves; not played to its end"
+
+[[status]]
+area = "Sound and CD music"
+state = "Counted by the script"
+
+[[status]]
+area = "Memory card"
+state = "Saved, then loaded after a restart"
 
 [[status]]
 area = "The other levels"
 state = "Not tested yet"
 
+[[status]]
+area = "HD textures"
+state = "Not in this version"
+
 [[known_issues]]
-text = "No download yet. Only the first level was played; speed was not measured."
+text = "Early version: no person has played it, and a real controller is not tested."
