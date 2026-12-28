@@ -83,3 +83,14 @@ tools/heavy_lock.sh tombraider2-gen tools/run/generate.sh
 tools/heavy_lock.sh tombraider2-build tools/run/build.sh
 tools/heavy_lock.sh tombraider2-first tools/run/run.sh build-release tools/run/first_run.py
 ```
+
+## Engine 042dc5e4 (2026-12-28, SKYNET, hidden window)
+
+Rebuilt (generate + build, exit 0), then the load route from the same test card: the save loads into The Great Wall and Lara walks. In the level,
+between two readings 2140 VBlanks apart: interpreted instructions unchanged (410,428,366), miss_total 0, cd_in audible 4,052,682 -> 5,421,128,
+underruns 0. New Game and saving were not played again on this engine.
+
+## HD textures: 0.2.0
+
+The level textures are read from the disc by a tool on the branch `work/hd-textures` (format in its `tools/assets/tr2_textures.py`); the mod was
+compiled once and never measured.
