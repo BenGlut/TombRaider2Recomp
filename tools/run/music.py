@@ -4,7 +4,9 @@ import glob, re, sys, wave
 from tr2 import *
 
 to_menu(); frames(300)
-ask('audio_wav', path=f'{W}/logs/music-cd.wav', tap=1, start=-1, count=441000)
+# the ring keeps 95 s: ask for the last 10, not the oldest
+end = ask('audio_wav', path=f'{W}/logs/music-cd.wav', tap=1, start=-1, count=1)['tap_total']
+ask('audio_wav', path=f'{W}/logs/music-cd.wav', tap=1, start=str(end - 441000), count=441000)
 got = wave.open(f'{W}/logs/music-cd.wav').readframes(441000)
 # 1024 bytes of the record that are not silence
 at = next((i for i in range(0, len(got) - 1024, 4096) if len(set(got[i:i + 1024])) > 64), None)
