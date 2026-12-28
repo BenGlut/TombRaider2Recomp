@@ -33,7 +33,7 @@ state('load'); first = tap()
 for keys, n in TAKE: put(1, keys); ask('step', frames=n // 2 * 2, wait=True)
 last = tap(); ask('audio_wav', path=f'{D}/sound.wav', tap=0, start=str(first), count=str(last - first)); put(1)
 # the same take a third time at the resolution of the console, for the picture that compares the two
-if EVERY == 1:
+if EVERY == 1 and not os.environ.get('NOCONSOLE'):
     os.makedirs(f'{D}/console'); r = ask('video_set', internal_resolution=1)
     if r.get('applied_internal_resolution') != 1 or r.get('restart_pending'): fail(f'the resolution did not change while running: {r}')
     state('load'); again = 0
