@@ -83,3 +83,16 @@ tools/heavy_lock.sh tombraider2-gen tools/run/generate.sh
 tools/heavy_lock.sh tombraider2-build tools/run/build.sh
 tools/heavy_lock.sh tombraider2-first tools/run/run.sh build-release tools/run/first_run.py
 ```
+
+## Engine 042dc5e4 (2026-12-28, SKYNET, hidden window)
+
+Rebuilt (generate + build, exit 0), then the load route from the same test card: the save loads into The Great Wall and Lara walks. In the level,
+between two readings 2140 VBlanks apart: interpreted instructions unchanged (410,428,366), miss_total 0, cd_in audible 4,052,682 -> 5,421,128,
+underruns 0. New Game and saving were not played again on this engine.
+
+## Level textures (read on the disc, `tools/assets/tr2_textures.py`)
+
+A level file `DATA/*.PSX` (25 of them): u32 count of sound offsets, the offsets, u32 size, the samples; further on a u32 page count, the pages
+(256 x 256, 4 bits, 32,768 bytes each), a u16 palette count, the palettes of 16 colours, then the tables of 16-byte face and sprite records, the
+same records as in the first game. One place matches in each of the 25 files. The loading and title pictures (`PIX/`, `PIXUS/`) are not level
+files: they are not read yet.
