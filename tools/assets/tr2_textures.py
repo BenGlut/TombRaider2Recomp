@@ -50,12 +50,12 @@ def parts(data):
         count, = struct.unpack_from('<I', data, o)
         if not 0 < count <= 40: continue
         e = o + 4 + count * PAGE
-        if e + 34 > len(data): continue
-        c, = struct.unpack_from('<H', data, e); end = e + 2 + 32 * c
+        if e + 36 > len(data): continue
+        c, = struct.unpack_from('<I', data, e); end = e + 4 + 32 * c         # a u32 here (the first Tomb Raider has a u16)
         if not 16 <= c <= 2048 or end > len(data): continue
         # a palette colour has its top bit set, or is 0 (a hole)
-        if all(x == 0 or x & 0x8000 for x in struct.unpack_from('<%dH' % (16 * c), data, e + 2)):
-            return [data[o + 4 + i * PAGE:o + 4 + (i + 1) * PAGE] for i in range(count)], data[e + 2:end], end
+        if all(x == 0 or x & 0x8000 for x in struct.unpack_from('<%dH' % (16 * c), data, e + 4)):
+            return [data[o + 4 + i * PAGE:o + 4 + (i + 1) * PAGE] for i in range(count)], data[e + 4:end], end
     return None
 
 def face(d, o, pages, palettes):

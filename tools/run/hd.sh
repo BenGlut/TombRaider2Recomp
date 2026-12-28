@@ -11,6 +11,6 @@ printf 'format_version = 2\n\n[[package]]\nid = "tr2.hd-textures"\nversion = "1.
 rc=0
 for s in hd_scenes.py hd_scenes2.py; do IR=4x tools/run/run.sh build-release tools/run/$s || rc=1; cp logs/game.log "logs/game-${s%.py}.log"; done
 rm -f build-release/mods/state.toml
-ls "$P/dumps" 2>/dev/null > logs/hd-dumps.txt; ls "$P/replacements" > logs/hd-names.txt
+ls "$P/dumps" 2>/dev/null > logs/hd-dumps.txt; rm -rf logs/hd-dumped; cp -R "$P/dumps" logs/hd-dumped 2>/dev/null; ls "$P/replacements" > logs/hd-names.txt
 rm -rf logs/hd-shots; mv logs/stills logs/hd-shots
 exit $rc

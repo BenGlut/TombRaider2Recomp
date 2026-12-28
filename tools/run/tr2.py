@@ -4,9 +4,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from steps import *
 
 def go(route):
+    """a number = wait that many frames; a button = press it; button:frames = hold it"""
     for s in route.split():
         if s.isdigit(): frames(int(s))
-        else: press(s)
+        else: b, _, hold = s.partition(':'); press(b, hold=int(hold or 6))
 def connect():
     for _ in range(240):
         try: call('frame'); break
