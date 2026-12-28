@@ -19,13 +19,24 @@ Read on the American disc (`tools/study/ls_disc.py`, `scan_code.py`, `mipsdis.py
 - French disc (SLES-00719): one program, `SLES_007.19`, 0x00010000, size 0x7A800, entry 0x0007519C: the game itself.
 - `overlay_region_floor = "0x10000"` in `game.toml`, because `TOMB2.EXE` loads inside the loader's text.
 
-What follows from it, to be tried:
+## First run (2026-12-28, BB8, loader compiled ahead only)
 
-- As the project is made, only the loader is compiled ahead. `TOMB2.EXE` is left to the engine's overlay compiler at run time (KUSEG
-  shards, psxrecomp `docs/SEGMENT_AWARE_CODE.md` PR E). The ahead-of-time profile only makes KSEG0 shards (`docs/AOT_SHARDING.md`), so
-  `aot/overlays.json` can cover `MAIN.EXE` but not the game.
-- To try: `TOMB2.EXE` as the statically compiled program (`[game] exe`, load 0x00010000) while the disc still boots the loader. The
-  French disc compiles its game statically by nature.
+- `first_run.py`, 185 s, exit 0: 60.1 VBlanks a second, 39 pictures (21 different), `dispatch_stats` miss_total 0.
+- Seen in the pictures: the Eidos films, the title screen, the start of the intro film, the copyright screen, the main menu with
+  `Lara's Home` selected. No level was entered. Sound was not measured.
+- `dirty_ram_stats`: 2,366,292,428 instructions run by the interpreter: the game itself was not compiled (no KUSEG shard built at run time).
+
+## Compiled ahead: `TOMB2.EXE` (queued, not proven yet)
+
+- `[game] exe = disc/TOMB2.EXE` (0x00010000), extracted by `prepare_disc.extra_files`; the disc still boots the loader, and the engine's
+  text guard compares the bytes in RAM, so the loader and `MAIN.EXE` run interpreted. `seeds/ghidra_funcs.txt`: the JAL targets of `TOMB2.EXE`.
+- To watch: the engine latches "game started" at the game's entry, so `MAIN.EXE` runs under the boot speed-up: are its pictures still right?
+- French disc (same shape): `exe = disc/SLES_007.19`, its own seeds.
+
+## Engine
+
+- `psxrecomp` carries one commit over the pin, from the Tomb Raider 1 project: GetlocP names the track and index under the head when the
+  drive is stopped. Without it Tomb Raider waits on a black screen after Start Game and its CD music never starts (proven on Tomb Raider 1).
 
 ## Saves, music, films (read on the disc; not seen running)
 
