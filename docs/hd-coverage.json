@@ -1,0 +1,84 @@
+{
+ "version": "0.2.0",
+ "where": "build of work-0.2.0 on a Mac mini M4, macOS, pack of 49,979 names (pack version 5), tools/run/hd.sh (routes hd_scenes.py and hd_scenes2.py)",
+ "counter": "applied_draws",
+ "scenes": {
+  "start, company pictures": [
+   2288,
+   4004
+  ],
+  "films": [
+   844,
+   1056
+  ],
+  "title and ring": [
+   466660,
+   470164
+  ],
+  "menu, Lara's Home entry": [
+   64528,
+   64988
+  ],
+  "Lara's Home, loading": [
+   149897,
+   242414
+  ],
+  "Lara's Home, standing": [
+   383924,
+   644562
+  ],
+  "Lara's Home, walking": [
+   165816,
+   244156
+  ],
+  "Lara's Home, inventory": [
+   84119,
+   89410
+  ],
+  "passport": [
+   66326,
+   66818
+  ],
+  "loading screen": [
+   92849,
+   93997
+  ],
+  "Great Wall, start and film": [
+   382826,
+   434776
+  ],
+  "Great Wall, standing": [
+   164186,
+   191560
+  ],
+  "Great Wall, inventory": [
+   160041,
+   346742
+  ],
+  "Great Wall, running and firing": [
+   424669,
+   505501
+  ]
+ },
+ "files": {
+  "looked_at": 83,
+  "with_pictures": 63,
+  "read_by_the_tool": 62
+ },
+ "left_out": [
+  "films (FMV/*.FMV, MOVIES/*.STR): video, not textures",
+  "start menu (MENU.FF) backdrop, legal, loading and PS2 stills: video-coded (MDEC) 512x240 pictures the game sends to the screen as 16-dot columns, which the engine cannot replace (it needs one upload covering the whole picture)",
+  "start menu (MENU.FF) age rating pictures: four 24-bit 63x60 TIMs, a format the engine does not replace",
+  "PIX/WARNING.RAW: a 640x256 anti-piracy text screen, not the 384x256 layout of the other screens; no screen of the US disc's routes showed it, to be checked with the French disc",
+  "one 256x240 16-bit page dumped by the game (texpage-C16-F806A58E9141500F) matches no picture of the disc at any offset tried",
+  "in the inventory, the dimmed picture of the game behind the items is the console's own screen, not a texture",
+  "faces filled with a single texel: a flat colour, nothing to redraw",
+  "draws with no record in the pack: in Lara's Home 30 to 40 percent of the textured draws; a run that dumped every texture down to 1x1 found 166 of 169 in the pack, the other 3 being 32x8, 4x1 and 32x8 dots, so these draws are not explained yet"
+ ],
+ "passes": {
+  "both": 49979,
+  "first_only": 0,
+  "original": 0,
+  "why": ""
+ }
+}

@@ -92,8 +92,12 @@ underruns 0. New Game and saving were not played again on this engine.
 
 ## HD textures: 0.2.0
 
-The level textures are read from the disc by a tool on the branch `work/hd-textures` (format in its `tools/assets/tr2_textures.py`); the mod was
-compiled once and never measured.
+Branch `work-0.2.0`. `tools/assets/tr2_hdpack.py` reads the level textures, the screen pictures (PIX, PIXUS) and the start menu's pictures
+(MENU.FF); `tools/run/hd.sh` builds the pack and counts it (figures and what is left out: `docs/hd-coverage.json`).
+
+The engine must have commit cca5b80d ("a see-through primitive takes the game's texel bit when its picture is named without ST"): without it
+Lara's shadow is solid black with the pack on. It is on the local branch `hd-semi-native-stp` in `psxrecomp/`, not pushed; `framework_pins.txt`
+moves when it is in kit-common. Shadow against the floor in Lara's Home (2026-12-29, JARVIS): 0.45 with and without the pack, 0.02 before.
 
 ## 0.1.0, the macOS kit as a new player gets it (2026-12-28, JARVIS)
 
