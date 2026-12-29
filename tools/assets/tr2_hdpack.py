@@ -26,6 +26,7 @@ def read(source, only, say):
     return arts, names
 
 COPIES = []          # (picture of the screens tool, name the engine asks for)
+SHOWN = set()        # pictures of the screens tool that also go to the folder of the pictures sent straight to the screen
 
 def screens(source, only, say):
     """the 16 bit pictures: title, legal text, loading, credits, start menu. Both passes are made of the whole picture, then each page of video
@@ -39,6 +40,8 @@ def screens(source, only, say):
             if crc not in sheets:
                 sheets[crc] = dict(w=n, h=h, data=part, put={(2, None): {(u - x, v, a, b): i for (u, v, a, b), i in put.items() if x <= u < x + n}})
             COPIES.append(('%08x-00000000.png' % crc, name))
+        # the menu's widest pictures can also be sent straight to the screen: found there by the CRC of the whole picture
+        if n == w and w >= 320: SHOWN.add('%08x-00000000.png' % zlib.crc32(data))
     return arts, sheets
 
 SCREENS = d.Tool('Tomb Raider II', 'tr2_hdpack.py', VERSION, 'screens', screens, __doc__, only=('--every', 'one texture in N, for a test'), few=100)
@@ -54,6 +57,10 @@ def main(argv):
     for picture, name in COPIES:
         source = os.path.join(work, SCREENS.images, picture); target = os.path.join(images, name)
         if os.path.isfile(source): shutil.copyfile(source, target); os.utime(target, (made, made))
+    shown = os.path.join(out, 'screens-texture-replacements'); shutil.rmtree(shown, ignore_errors=True)
+    for picture in sorted(SHOWN):
+        source = os.path.join(work, SCREENS.images, picture)
+        if os.path.isfile(source): os.makedirs(shown, exist_ok=True); shutil.copyfile(source, os.path.join(shown, picture))
     shutil.rmtree(work, ignore_errors=True)
 
 if __name__ == '__main__':
