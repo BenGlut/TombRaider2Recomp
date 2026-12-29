@@ -99,6 +99,12 @@ The engine must have commit cca5b80d ("a see-through primitive takes the game's 
 Lara's shadow is solid black with the pack on. It is on the local branch `hd-semi-native-stp` in `psxrecomp/`, not pushed; `framework_pins.txt`
 moves when it is in kit-common. Shadow against the floor in Lara's Home (2026-12-29, JARVIS): 0.45 with and without the pack, 0.02 before.
 
+With the pack on (2026-12-29, JARVIS, hidden window): 20 minutes in The Great Wall with a new player's video settings and the computer's sound
+device at volume 0, 59.99 to 60.01 VBlanks a second in every minute, 0 sound gaps, the device took 1202 s of sound in 1202 s, `miss_total` 0,
+memory footprint at most 1,289 MB (`footprint`; `ps` rss at most 1,008 MB). On the way to the second level (`route_end.py`) the footprint was at
+most 1,110 MB and Venice was seen in HD; the drive-position check missed `VENICE.PSX` as on 0.1.0. A dummy sound device took only 0.966 of the
+sound: judge the sound on a real device.
+
 ## 0.1.0, the macOS kit as a new player gets it (2026-12-28, JARVIS)
 
 Kit of commit 55d9619 (`shared/mac_kit.sh`, 56 MB, SHA-256 5e6002e0..., audit OK). `tools/run/kit_trial.sh play`: unzipped into an empty folder, set up
