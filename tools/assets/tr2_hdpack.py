@@ -11,7 +11,7 @@ import os, shutil, struct, sys, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tr2_textures as t
 import dualpass as d
-VERSION = 4      # raise it when the pictures or the pack's settings change: the launcher then makes the pack again
+VERSION = 5      # raise it when the pictures or the pack's settings change: the launcher then makes the pack again
 CONFIG = 'MaxVRAMWriteSplits: 1024\n'     # the engine's default forgets a page's textures as soon as the game rewrites a part of it
 
 def read(source, only, say):
@@ -32,8 +32,8 @@ def screens(source, only, say):
     memory the game draws it from gets its part"""
     arts = []; sheets = {}
     for w, h, data, parts in t.screens(t.Disc(source)):
-        # black is drawn by nothing else: the empty colour would show the small picture
-        put = d.direct(w, h, [c or 0x8000 for c in struct.unpack('<%dH' % (w * h), data)], arts)
+        # these pictures are drawn as textures: colour 0 is a hole there too, and what lies behind shows through
+        put = d.direct(w, h, list(struct.unpack('<%dH' % (w * h), data)), arts)
         for name, x, n in parts:
             part = b''.join(data[2 * (y * w + x):2 * (y * w + x + n)] for y in range(h)); crc = zlib.crc32(part)
             if crc not in sheets:
