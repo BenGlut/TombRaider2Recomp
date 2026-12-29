@@ -107,7 +107,7 @@ state = "Walked by a script; its end tested by moving Lara to the exit (a memory
 
 [[status]]
 area = "Speed and sound"
-state = "20 minutes in the first level with HD textures: full speed, no sound gap"
+state = "20 minutes of play in the first level with HD textures: full speed, no sound gap"
 
 [[status]]
 area = "Memory card"

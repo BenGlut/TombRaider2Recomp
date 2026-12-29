@@ -99,14 +99,23 @@ The engine is branch `tombraider2-20261229` of BenGlut/psxrecomp (`framework_pin
 takes the game's texel bit when its picture is named without ST") Lara's shadow is solid black with the pack on. Shadow against the floor in Lara's
 Home (2026-12-29, JARVIS): 0.45 with and without the pack, 0.02 before. It also has fa0eea8d (a texture page past the right edge of VRAM).
 
-With the pack on (2026-12-29, JARVIS, hidden window): 20 minutes in The Great Wall with a new player's video settings and the computer's sound
-device at volume 0, 59.99 to 60.01 VBlanks a second in every minute, 0 sound gaps, the device took 1202 s of sound in 1202 s, `miss_total` 0,
-memory footprint at most 1,289 MB (`footprint`; `ps` rss at most 1,008 MB). On the way to the second level (`route_end.py`) the footprint was at
+With the pack on (2026-12-29, JARVIS, the 0.2.0 kit of run 52494601970, `tools/run/kit_trial.sh soak`, a new player's video settings, the
+computer's sound device at volume 0): `soak.py` read Lara's life and place every half minute: played 20.0 of 20.0 minutes, 0 deaths, sound heard
+751 s; its pictures show her in the level. 59.99 to 60.01 VBlanks a second, 0 sound gaps, the device took 1201 s of sound in 1201 s, `miss_total` 0,
+27,159,477 of 29,262,433 draws with an HD picture, `ps` rss at most 1,047 MB. A short run first proved that the saved state loads. An earlier run of
+the same length had a memory footprint of at most 1,289 MB (`footprint`). On the way to the second level (`route_end.py`) the footprint was at
 most 1,110 MB and Venice was seen in HD; the drive-position check missed `VENICE.PSX` as on 0.1.0. A dummy sound device took only 0.966 of the
 sound: judge the sound on a real device.
 
 Dithering (rule C92, 2026-12-29, the same two places at 4x, HD on, the three modes): "on" shows the console's 4x4 pattern as dots 4 pixels wide over
 the textures and Lara, "fine" a smaller grain that darkens the dark places of The Great Wall, "off" neither: `game.toml` sets `"off"`.
+
+## 0.2.0, the macOS kit (2026-12-29, JARVIS)
+
+Kit run 52494601970 (commit e10fc36, SHA-256 eac89ac2...). `tools/run/kit_trial.sh update`: the 0.1.0 kit set up in 90 s, the 0.2.0 zip unzipped over
+it: the program asks to "Generate & rebuild to update to 0.2.0", the rebuild takes 38 s, the new engine is in the program and it is not asked again.
+`kit_trial.sh play`: set up in 57 s (255 MB), New Game, the save written and loaded after a new start; HD ticked and the pack made by the launcher's
+Play (49,934 HD pictures), 1,038,420 of 1,097,195 draws of the start of The Great Wall take an HD picture; the HD step took 317 s with the game run.
 
 ## 0.1.0, the macOS kit as a new player gets it (2026-12-28, JARVIS)
 
@@ -116,8 +125,9 @@ and Lara walks. 0 sound gaps, `miss_total` 0 (sound counted on a dummy device).
 
 `tools/run/kit_trial.sh soak` (BB8, the same kit, a new player's video settings, the computer's sound device at volume 0): 30.0 minutes without a
 stop, 59.81 to 59.82 VBlanks a second in every minute, 0 sound gaps, the device took 1800 s of sound in 1800 s, `miss_total` 0, at most 187 MB. Lara
-walks and turns near the start of The Great Wall; an animal killed her after 28 minutes and the run ended on the Game Over screen. An earlier run
-with wider walks met it after about 16 minutes. About 2 million instructions were interpreted in the 30 minutes.
+walks and turns near the start of The Great Wall. Real play (rule C98, its pictures looked at again 2026-12-29): she is alive in the level in every
+picture up to minute 28, and an animal killed her then: 28 of the 30 minutes, about 1,090 s of sound heard. That script read neither her life nor her
+place (`soak.py` now does). An earlier run with wider walks (JARVIS) was on the Game Over screen from about minute 15. About 2 million instructions were interpreted in the 30 minutes.
 
 ## End of The Great Wall, Venice, music (2026-12-28, JARVIS, measure build)
 
