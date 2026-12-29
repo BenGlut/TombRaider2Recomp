@@ -11,18 +11,18 @@ import os, struct, sys, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tr2_textures as t
 import dualpass as d
-VERSION = 2      # raise it when the pictures or the pack's settings change: the launcher then makes the pack again
+VERSION = 3      # raise it when the pictures or the pack's settings change: the launcher then makes the pack again
 CONFIG = 'MaxVRAMWriteSplits: 1024\n'     # the engine's default forgets a page's textures as soon as the game rewrites a part of it
 
 def read(source, only, say):
     found = sorted(t.textures(t.Disc(source), lambda i, n: say(.1 + .02 * i / n, 'Reading the disc: %d of %d levels' % (i, n))).items()); arts = []; names = []
     drawn = {}                                             # the levels share most drawings: one picture to make, several names
-    for name, (w, h, semi, col) in found[::int(only or 1)]:
+    for name, (w, h, semi, col, under) in found[::int(only or 1)]:
         n = drawn.get((w, h, tuple(col)))
         if n is None:
             pal = sorted(set(col)); at = {c: i for i, c in enumerate(pal)}
             n = drawn[w, h, tuple(col)] = len(arts); arts.append(d.texture(w, h, [at[c] for c in col], pal))
-        names.append((name, n, None, semi))
+        names.append((name, n, [t.water(c) for c in sorted(set(col))] if under else None, semi))        # one picture, two sets of colours
     return arts, names
 
 def screens(source, only, say):

@@ -87,8 +87,13 @@ def tables(d, start, parse, least, *limits):
                 run = []
         if len(run) >= least: yield from run
 
+def water(c):
+    """a colour as the game shows it under water: it makes a second set of palettes, red x 178/256, green and blue x 230/256"""
+    return c and ((c & 31) * 178 >> 8 | ((c >> 5 & 31) * 230 >> 8) << 5 | ((c >> 10 & 31) * 230 >> 8) << 10 or 0x8000)
+
 def textures(disc, progress=lambda done, total: None):
-    """-> {name under which the engine asks for it: (width, height, see-through, 15-bit colours)}; a colour of 0 is a hole"""
+    """-> {name under which the engine asks for it: (width, height, see-through, 15-bit colours, seen under water)}; a colour of 0 is a hole.
+    For a name seen under water the colours are those of the dry drawing: the caller gives each of them water()"""
     files = sorted(p for p in disc.files if p.upper().startswith('DATA/') and p.upper().endswith('.PSX'))
     out = {}; seen = set()
     for i, path in enumerate(files):
@@ -96,7 +101,8 @@ def textures(disc, progress=lambda done, total: None):
         if not got: continue
         pages, cluts, start = got
         hashes = ['%016X' % xxh3(p) for p in pages]; words = [struct.unpack('<%dH' % (PAGE // 2), p) for p in pages]
-        for parse, least in ((face, 40), (sprite, 12)):
+        # the title's objects have a few faces each, far apart: no run of them to wait for there
+        for parse, least in ((face, 1), (sprite, 1)) if path.upper().endswith('TITLE.PSX') else ((face, 40), (sprite, 12)):
             for page, clut, boxes in tables(data, start, parse, least, len(pages), len(cluts) // 32):
                 for u0, v0, u1, v1 in boxes:
                     x = u0 // 4 * 4; w = (u1 // 4 + 1) * 4 - x; y = v0; h = v1 + 1 - y
@@ -107,9 +113,12 @@ def textures(disc, progress=lambda done, total: None):
                     seen.add(at); m = words[page]
                     index = [m[(y + j) * 64 + (x + k) // 4] >> ((x + k) % 4 * 4) & 15 for j in range(h) for k in range(w)]
                     high = max(index); semi = False             # the face, not the palette, says see-through: the ordinary name serves both
-                    name = 'texupload-P4-%s-%016X-64x256-%d-%d-%dx%d-P0-%d.png' % (hashes[page], xxh3(cluts[clut * 32:clut * 32 + 2 * (high + 1)]), x, y, w, h, high)
                     colours = [0 if pal[v] == 0 else pal[v] & 0x7fff or 0x8000 for v in index]
-                    if any(colours): out[name] = w, h, semi, colours
+                    if not any(colours): continue
+                    wet = [v and v & 0x8000 | water(v & 0x7fff or 0x8000) & 0x7fff for v in pal]
+                    for under, words16 in ((False, pal), (True, wet)):
+                        name = 'texupload-P4-%s-%016X-64x256-%d-%d-%dx%d-P0-%d.png' % (hashes[page], xxh3(struct.pack('<%dH' % (high + 1), *words16[:high + 1])), x, y, w, h, high)
+                        if not under or name not in out: out[name] = w, h, semi, colours, under
     return out
 
 def unpack(src):
