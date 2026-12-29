@@ -15,5 +15,8 @@ rc=0
 for s in hd_scenes.py hd_scenes2.py; do IR=4x tools/run/run.sh build-release tools/run/$s || rc=1; cp logs/game.log "logs/game-${s%.py}.log"; done
 rm -f build-release/mods/state.toml
 ls "$P/dumps" 2>/dev/null > logs/hd-dumps.txt; rm -rf logs/hd-dumped; cp -R "$P/dumps" logs/hd-dumped 2>/dev/null; ls "$P/replacements" > logs/hd-names.txt
-rm -rf logs/hd-shots; mv logs/stills logs/hd-shots
+rm -rf logs/hd-shots; mv logs/stills logs/hd-shots; cp logs/hd-scenes.json logs/hd-scenes-on.json
+# the same two routes with the mod off, for the old pictures beside the new ones
+for s in hd_scenes.py hd_scenes2.py; do IR=4x tools/run/run.sh build-release tools/run/$s > /dev/null || rc=1; done
+rm -rf logs/hd-shots-off; mv logs/stills logs/hd-shots-off; mv logs/hd-scenes-on.json logs/hd-scenes.json
 exit $rc
