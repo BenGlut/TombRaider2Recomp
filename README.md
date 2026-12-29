@@ -83,8 +83,9 @@
 | <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Languages** | The American disc, in English. The French disc is not supported yet |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS is built in |
 
-This is an **early version**. A script played it on macOS (Apple Silicon); no person has played it yet, a real controller and
-Windows are not tested. On Linux: installed from the kit on a fresh Ubuntu 24.04 (x86-64) with the packages below; the game starts. Speed,
+This is an **early version**. A script played it on macOS (Apple Silicon); no person has played it yet, and a real
+controller is not tested. On a Windows 11 PC (Core i5-6500, Intel HD Graphics 530) a script built the 0.1.0 kit and ran Lara in the
+yard of Lara's Home; speed and sound were not measured there. On Linux: installed from the kit on a fresh Ubuntu 24.04 (x86-64) with the packages below; the game starts. Speed,
 sound and a graphics card were not tested there. HD textures are not in this version: they are planned for 0.2.0. [NOTES.md](NOTES.md) has every check with its figures. Tell us how
 far you get: [open an issue](https://github.com/BenGlut/TombRaider2Recomp/issues) with your system and the place in the game.
 
