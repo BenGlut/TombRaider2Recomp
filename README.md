@@ -77,8 +77,8 @@
 | | | |
 |---|---|---|
 | <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Levels** | The Great Wall was walked by a script. To test its end, Lara was moved to the exit by a memory write (not a player's walk): the statistics, the save screen, the loading and Venice follow. No level was played through, and the other levels are not tested |
-| <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | The original speed of the American disc (60 fields a second), measured during 30 minutes in the first level on a Mac mini |
-| <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **Sound** | Music from the disc's own tracks, at the volume the game sets, and sound effects; no gap in those 30 minutes |
+| <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | The original speed of the American disc (60 fields a second), measured during 28 minutes of play in the first level on a Mac mini |
+| <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **Sound** | Music from the disc's own tracks, at the volume the game sets, and sound effects; no gap in those 28 minutes |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **Memory card** | A game saved from the inventory, then loaded after a restart |
 | <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Languages** | The American disc, in English. The French disc is not supported yet |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS is built in |
