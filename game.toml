@@ -48,6 +48,9 @@ overlay_region_floor = "0x10000"
 [video]
 renderer = "opengl"
 aspect_ratio = "4:3"
+# The console's dither pattern, drawn on its own grid, is dots 4 pixels wide at four times the resolution and covers the textures.
+# "off" draws true colour; a player who wants the console's look picks Display > Dithering in the game's menu.
+dithering = "off"
 
 [controller]
 default_mode = "digital"

@@ -1,18 +1,18 @@
 {
  "version": "0.2.0",
- "where": "build of work-0.2.0 on a Mac mini M4, macOS, pack of 49,979 names (pack version 5), tools/run/hd.sh (routes hd_scenes.py and hd_scenes2.py)",
+ "where": "build of work-0.2.0 with engine fa0eea8d on a Mac mini M4, macOS, pack of 49,979 names (pack version 5), tools/run/hd.sh (routes hd_scenes.py and hd_scenes2.py)",
  "counter": "applied_draws",
  "scenes": {
   "start, company pictures": [
-   2288,
-   4004
+   3290,
+   4606
   ],
   "films": [
-   844,
+   914,
    1056
   ],
   "title and ring": [
-   466660,
+   466658,
    470164
   ],
   "menu, Lara's Home entry": [
@@ -20,7 +20,7 @@
    64988
   ],
   "Lara's Home, loading": [
-   149897,
+   149829,
    242414
   ],
   "Lara's Home, standing": [
@@ -28,12 +28,12 @@
    644562
   ],
   "Lara's Home, walking": [
-   165816,
-   244156
+   166651,
+   245705
   ],
   "Lara's Home, inventory": [
-   84119,
-   89410
+   84120,
+   89411
   ],
   "passport": [
    66326,
@@ -44,7 +44,7 @@
    93997
   ],
   "Great Wall, start and film": [
-   382826,
+   382808,
    434776
   ],
   "Great Wall, standing": [
@@ -52,12 +52,12 @@
    191560
   ],
   "Great Wall, inventory": [
-   160041,
-   346742
+   160531,
+   347382
   ],
   "Great Wall, running and firing": [
-   424669,
-   505501
+   424660,
+   505457
   ]
  },
  "files": {

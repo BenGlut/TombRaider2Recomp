@@ -105,6 +105,9 @@ memory footprint at most 1,289 MB (`footprint`; `ps` rss at most 1,008 MB). On t
 most 1,110 MB and Venice was seen in HD; the drive-position check missed `VENICE.PSX` as on 0.1.0. A dummy sound device took only 0.966 of the
 sound: judge the sound on a real device.
 
+Dithering (rule C92, 2026-12-29, the same two places at 4x, HD on, the three modes): "on" shows the console's 4x4 pattern as dots 4 pixels wide over
+the textures and Lara, "fine" a smaller grain that darkens the dark places of The Great Wall, "off" neither: `game.toml` sets `"off"`.
+
 ## 0.1.0, the macOS kit as a new player gets it (2026-12-28, JARVIS)
 
 Kit of commit 55d9619 (`shared/mac_kit.sh`, 56 MB, SHA-256 5e6002e0..., audit OK). `tools/run/kit_trial.sh play`: unzipped into an empty folder, set up

@@ -8,6 +8,8 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
   Turn on "HD Textures (from your disc)" in the launcher's Mods page.
 - Framework: a see-through surface drawn with an HD picture stays see-through (Lara's shadow came out solid black), and a texture at the right edge
   of video memory is matched.
+- The console's dithering pattern is off: at four times the resolution its dots covered the textures. Display > Dithering in the game's menu
+  brings it back.
 - A new kit unzipped over an older folder now asks for Generate & rebuild; the older game would have started without a word.
 
 ## 0.1.0 - 2026-12-28

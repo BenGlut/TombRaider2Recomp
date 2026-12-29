@@ -8,6 +8,7 @@ Play: the pack is made once (about 3 minutes on a Mac mini M4, 1.5 GB), with a p
 - Films, the backdrops of the start menu and the anti-piracy screen keep their original pictures. Not every draw is replaced: in Lara's house a
   third of the textured draws stay as they were.
 - With HD textures the game takes up to 1.3 GB of memory.
+- The console's dithering pattern is now off (its dots covered the textures); Display > Dithering in the game's menu brings it back.
 - To update from 0.1.0: unzip the new kit over the same folder, open the game and click **Generate & rebuild** again. Your saves stay.
 
 Early version, played by a script on macOS: the end of the first level was tested by moving Lara to the exit with a memory write (statistics, save
