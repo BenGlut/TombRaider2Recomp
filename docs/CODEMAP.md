@@ -80,8 +80,12 @@ Version 0.2.0. psxrecomp fa0eea8db5; recomp-ui c40e9d59d1
 - `readme_hero.py`: <folder> <first picture> <out.webp>: the moving picture of the README, from the two takes of film.py of the same moves: <folder>/console-small (the ...
 - `route_end.py`: the end of The Great Wall, then Venice.
 - `run.sh`: <build folder> <script.py> [arguments]: start the game hidden and silent on port 4477 with its own memory cards, run the script, stop the game.
+- `sheet.py`: <out.png> <picture.png>...: the pictures side by side, four in a row, 320 wide each: to look at a long test or a take at a glance.
 - `soak.py`: <minutes>: from power-on a New Game into The Great Wall, then walking and turning for <minutes> at normal speed, without help.
 - `steps.py`: what every route needs, any game.
+- `take.py`: <folder>: the take of the site's film (rule C24).
+- `take.sh`: the site's film take (rule C24): the program with the debug tools (the sound dump needs them), the HD pack in it, take.py and take_wall.py.
+- `take_wall.py`: <folder>: the sound and two stills of the site's film from The Great Wall.
 - `tr2.py`: the ways through Tomb Raider II's menus that the scripts share.
 - `walk.py`: "<steps>": press what the steps say and take a picture after each; for finding the way through a menu whose memory is not known.
 
@@ -110,8 +114,10 @@ By edition (the column DISC of the table above; 1 = `game.toml`). Empty = not kn
 | name | 1 | where |
 |---|---|---|
 | BASE | 0x80000000 | `tools/run/route_end.py` |
+| BASE | 0x80000000 | `tools/run/take.py` |
 | buf | 0x80000000 | `tools/assets/tr2_textures.py` |
 | LARA | 0x8019cf64 | `tools/run/soak.py` |
+| LARA | 0x8019cf64 | `tools/run/take_wall.py` |
 
 ## Addresses of the game, where they are used
 A line `{1: a, 2: b}[DISC]` gives the address in each edition of the table above. For another edition: `tools/study/two_programs.py`.
@@ -121,7 +127,9 @@ A line `{1: a, 2: b}[DISC]` gives the address in each edition of the table above
   - 44: # MAIN.EXE (0x80018000) lies inside the static program's range (0x10000 + 0x7A000): without this
 - `tools/run/soak.py`
   - 13: LARA = 0x8019CF64 # her position (x, y, z) in The Great Wall after a New Game (route_end.py finds it by what moves when she walks)
+- `tools/run/take_wall.py`
+  - 10: T = os.path.abspath(sys.argv[1]); LARA, SOUND, SLOT = 0x8019CF64, 1800, 2; os.makedirs(f'{T}/stills', exist_ok=True)
 - `NOTES.md`
   - 9: - Serial SLUS-00437, volume TOMB_RAIDER_2. Program SLUS_004.37: load 0x80010000, entry 0x80013D6C, size 0x5800.
   - 17: - `MAIN.EXE`: 0x80018000, size 0x37000. It starts `cdrom:\TOMB2.EXE` with BIOS `LoadExec`.
-  - 135: write: a shortcut of the test, not the player's walk (her item found at 0x8019cf64, room number 28 bytes before her position). The statistics of
+  - 142: write: a shortcut of the test, not the player's walk (her item found at 0x8019cf64, room number 28 bytes before her position). The statistics of

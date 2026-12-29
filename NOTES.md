@@ -110,6 +110,13 @@ sound: judge the sound on a real device.
 Dithering (rule C92, 2026-12-29, the same two places at 4x, HD on, the three modes): "on" shows the console's 4x4 pattern as dots 4 pixels wide over
 the textures and Lara, "fine" a smaller grain that darkens the dark places of The Great Wall, "off" neither: `game.toml` sets `"off"`.
 
+## 0.2.0, the film take (2026-12-29, JARVIS)
+
+`tools/run/take.sh` (debug tools program of the 0.2.0 sources): in Lara's Home, 450 pictures twice by the same inputs from one save state, HD on with
+dithering off, then original pictures with dithering on; `hero/take-0.2.0/` on JARVIS, 1280 x 720. The HD pass plays straight on from the save: a
+state load drops the HD pictures until the next level load. The renderer's pictures are 1456 x 960 (a television shows them 4:3): the 16:9 cut
+scales them to 1280 wide. `sound.wav`: The Great Wall's music of trigger 57 (Lara put there by a memory write).
+
 ## 0.2.0, the macOS kit (2026-12-29, JARVIS)
 
 Kit run 52494601970 (commit e10fc36, SHA-256 eac89ac2...). `tools/run/kit_trial.sh update`: the 0.1.0 kit set up in 90 s, the 0.2.0 zip unzipped over
