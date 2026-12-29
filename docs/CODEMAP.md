@@ -111,7 +111,6 @@ By edition (the column DISC of the table above; 1 = `game.toml`). Empty = not kn
 |---|---|---|
 | BASE | 0x80000000 | `tools/run/route_end.py` |
 | buf | 0x80000000 | `tools/assets/tr2_textures.py` |
-| LARA | 0x8019cf64 | `tools/run/soak.py` |
 
 ## Addresses of the game, where they are used
 A line `{1: a, 2: b}[DISC]` gives the address in each edition of the table above. For another edition: `tools/study/two_programs.py`.
@@ -119,8 +118,6 @@ A line `{1: a, 2: b}[DISC]` gives the address in each edition of the table above
   - 4: pc = 0x80013D6C
 - `game.toml`
   - 44: # MAIN.EXE (0x80018000) lies inside the static program's range (0x10000 + 0x7A000): without this
-- `tools/run/soak.py`
-  - 13: LARA = 0x8019CF64 # her position (x, y, z) in The Great Wall after a New Game (route_end.py finds it by what moves when she walks)
 - `NOTES.md`
   - 9: - Serial SLUS-00437, volume TOMB_RAIDER_2. Program SLUS_004.37: load 0x80010000, entry 0x80013D6C, size 0x5800.
   - 17: - `MAIN.EXE`: 0x80018000, size 0x37000. It starts `cdrom:\TOMB2.EXE` with BIOS `LoadExec`.

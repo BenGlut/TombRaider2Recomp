@@ -3,7 +3,7 @@
 # game is set up from the disc with the two commands the setup window runs, and the kit's own program is played.
 #   play  New Game, The Great Wall, a save; a new start, the save loaded; HD switched on, the pack made by the launcher's Play
 #   update  the kit of dist-old/ installed, the kit of dist/ unzipped over it: the setup asks to rebuild, and the new program is built (rule C53)
-#   soak  20 minutes of play in The Great Wall, HD on, with the computer's sound device (volume 0), at a new player's video settings
+#   soak  30 minutes in The Great Wall with the computer's sound device (volume 0), at a new player's video settings
 # Each mode has its own folder (work/trial-<mode>) and port. Reports and pictures: logs/trial-<mode>/.
 P="$(cd "$(dirname "$0")/../.." && pwd)"; MODE="${1:-play}"; T="$P/work/trial-$MODE"; OUT="$P/logs/trial-$MODE"
 export TR2_PORT=4478; [ "$MODE" = soak ] && export TR2_PORT=4479
@@ -24,11 +24,6 @@ echo "set up in $(($(date +%s) - s)) s, $(du -sh "$R/build-release" | cut -f1), 
 }
 setup
 LC_ALL=C grep -aq 'histories are unavailable in player builds' "$R/build-release/Tomb_Raider_II" && echo "a player's program" || { echo "FAILED: not a player's program"; exit 1; }
-hd_on() {   # the upscaler this computer has (a player's Play downloads it) and the switch, as the launcher writes it
-  A="$HOME/RecompWorker/_shared/realesrgan-ncnn-vulkan-20220424"; C="$R/build-release/mods/cache/tr2-hd/realesrgan-ncnn-vulkan-20220424"
-  [ -d "$A" ] && mkdir -p "$C" && cp -R "$A/." "$C/"
-  printf 'format_version = 2\n\n[[package]]\nid = "tr2.hd-textures"\nversion = "1.0.0"\n\n[[feature]]\npackage_id = "tr2.hd-textures"\nid = "hd-textures"\nenabled = true\n' > "$R/build-release/mods/state.toml"
-}
 run() { n=$1; shift; "$@" > "$OUT/$n.txt" 2>&1; rc=$?; echo "$n: exit $rc"; [ $rc = 0 ] || { bad=1; grep -E "FAIL|Traceback|rror" "$OUT/$n.txt" | head -8; }
   rm -rf "$OUT/$n-pictures"; cp -R "$W/logs/walk" "$OUT/$n-pictures" 2>/dev/null || cp -R "$W/logs/shots" "$OUT/$n-pictures"; return $rc; }
 if [ "$MODE" = update ]; then
@@ -48,15 +43,16 @@ elif [ "$MODE" = play ]; then
   LC_ALL=C grep -aq 'BASLUS-00437TOMB2' "$W/saves-test/card1.mcd" && echo "the save is on the card" || { echo "FAILED: no save on the card"; bad=1; }
   run load env PLAYER_VIDEO=1 "$W/tools/run/run.sh" "$R/build-release" "$W/tools/run/walk.py" "1500 CROSS 600 START 600 START 600 1200 LEFT 200 CROSS 200 CROSS 300 CROSS 300 CROSS 900 900 sound UP:120 200 1800 sound"
   grep -h "^cd stat" "$OUT/load.txt"
-  hd_on                                        # HD, as a player turns it on: the switch, then the launcher's own Play makes the pack
+  # HD, as a player turns it on: the switch (what the launcher writes), then the launcher's own Play makes the pack
+  A="$HOME/RecompWorker/_shared/realesrgan-ncnn-vulkan-20220424"; C="$R/build-release/mods/cache/tr2-hd/realesrgan-ncnn-vulkan-20220424"
+  [ -d "$A" ] && mkdir -p "$C" && cp -R "$A/." "$C/"          # the copy this computer has; a player's Play downloads it
+  printf 'format_version = 2\n\n[[package]]\nid = "tr2.hd-textures"\nversion = "1.0.0"\n\n[[feature]]\npackage_id = "tr2.hd-textures"\nid = "hd-textures"\nenabled = true\n' > "$R/build-release/mods/state.toml"
   s=$(date +%s); run hd env PLAYER_VIDEO=1 LNG_SCRIPT="wait:60;view:mods;wait:120;shot:$OUT/mods.png;play" "$W/tools/run/run.sh" "$R/build-release" "$W/tools/run/hd_check.py"
   grep -q "\[dbg\] script" "$W/logs/game.log" || { echo "FAILED: the launcher was not shown"; bad=1; }
   cat "$R/build-release/mods/texture-packs/SLUS-00437-dualpass/status.txt" || { echo "FAILED: no HD pack"; bad=1; }
   grep -h "^applied_draws" "$OUT/hd.txt"; echo "HD step: $(($(date +%s) - s)) s"; cp -R "$W/logs/stills" "$OUT/hd-stills" 2>/dev/null
 else
-  hd_on
-  ( cd "$R" && python3 tools/assets/tr2_hdpack.py "$CUE" --out build-release/mods/texture-packs/SLUS-00437-dualpass --ai "$C" ) > "$OUT/hdpack.txt" 2>&1 || { tail -20 "$OUT/hdpack.txt"; exit 1; }
-  run soak env PLAYER_VIDEO=1 SOUND=real "$W/tools/run/run.sh" "$R/build-release" "$W/tools/run/soak.py" "${SOAK_MIN:-20}"
-  grep -E "^minute|^played|^HD|minutes,|loaded|audio at|SOAK|FAIL" "$OUT/soak.txt" | cut -c1-220
+  run soak env PLAYER_VIDEO=1 SOUND=real "$W/tools/run/run.sh" "$R/build-release" "$W/tools/run/soak.py" "${SOAK_MIN:-30}"
+  grep -E "^minute|minutes,|audio at|SOAK|FAIL" "$OUT/soak.txt" | cut -c1-220
 fi
 exit $bad
