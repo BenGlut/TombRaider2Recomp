@@ -166,11 +166,31 @@ def unpack(src):
             for i in range(back, back + (length & ~1), 2): out += bytes((out[i], out[i + 1]))
         else: out += bytes([out[back]]) * (length & ~1)
 
-SCREEN = 384, 240
+PAGE_WORDS = 256                    # a screen is drawn as 16 bit textures: a page holds 256 words across
 def screens(disc):
-    """-> [(name of the file, the 384 x 240 words the screen shows)]"""
-    out = []; w, h = SCREEN
+    """the 16 bit pictures the game draws whole -> [(width, height, words, [(name the engine asks for, x, width of that part)])]; a word = a dot"""
+    out = []; w, h = 384, 240
     for path in sorted(p for p in disc.files if p.upper().startswith('PIX') and p.upper().endswith('.RAW')):
         data = unpack(disc.read(path))
-        if len(data) == 2 * w * 256: out.append((path, data[2 * w * 8:2 * w * (8 + h)]))
-    return out
+        if len(data) != 2 * w * 256: continue
+        data = data[2 * w * 8:2 * w * (8 + h)]; parts = []
+        # named by page, not by upload: the bytes the game sends after the picture are whatever the memory held
+        for x in range(0, w, PAGE_WORDS):
+            n = min(PAGE_WORDS, w - x); part = b''.join(data[2 * (y * w + x):2 * (y * w + x + n)] for y in range(h))
+            parts.append(('texpage-C16-%016X-256x256-0-0-%dx%d.png' % (xxh3(part), n, h), x, n))
+        out.append((w, h, data, parts))
+    return out + list(menu(disc))
+
+def menu(disc):
+    """the disc's start menu (MENU.FF): a table of 40 byte entries (name, sectors, first sector), its pictures plain PlayStation TIM files.
+    The 16 bit ones are sent as they are, so the upload names them"""
+    if 'MENU.FF' not in disc.files: return
+    m = disc.read('MENU.FF'); count, = struct.unpack_from('<I', m, 0)
+    for i in range(min(count, 64)):
+        size, at = struct.unpack_from('<II', m, 36 + 40 * i); d = m[at * 2048:(at + size) * 2048]; o = d.find(b'\x10\0\0\0\x02\0\0\0')
+        while o >= 0 and o % 4 == 0 and o + 20 <= len(d):
+            n, _, _, w, h = struct.unpack_from('<IHHHH', d, o + 8)
+            if 0 < w <= 640 and 0 < h <= 512 and n == 12 + w * h * 2 and o + 20 + w * h * 2 <= len(d):
+                data = d[o + 20:o + 20 + w * h * 2]
+                yield w, h, data, [('texupload-C16-%016X-%dx%d-0-0-%dx%d.png' % (xxh3(data), w, h, w, h), 0, w)]
+            o = d.find(b'\x10\0\0\0\x02\0\0\0', o + 4)

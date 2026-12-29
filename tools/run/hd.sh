@@ -4,8 +4,10 @@
 source "$(dirname "$0")/env.sh"
 P=build-release/mods/texture-packs/SLUS-00437-dualpass
 A="$HOME/RecompWorker/_shared/realesrgan-ncnn-vulkan-20220424"; [ -d "$A" ] || A="$HOME/.cache/tr2-hd"
+rm -rf "$P"                                                  # a count starts from a pack made from nothing
 "$PY" tools/assets/tr2_hdpack.py ISO/*\(USA\)*.cue --out "$P" --ai "$A" > logs/hdpack.txt 2>&1 || { tail -20 logs/hdpack.txt; exit 1; }
-tail -6 logs/hdpack.txt; du -sh "$P"; ls "$P/replacements" | wc -l; ls "$P/screens-texture-replacements" | wc -l
+tail -6 logs/hdpack.txt; du -sh "$P"; ls "$P/replacements" | wc -l; ls "$P/replacements" | grep -cE 'C16'
+[ -d "$P/screens-work" ] && { echo 'the screens folder was left behind'; exit 1; }
 printf 'DumpC16Textures: true\n' >> "$P/config.yaml"          # for the dumps of this run: a 16 bit picture drawn as a texture is named too
 rm -rf "$P/dumps" logs/hd-scenes.json logs/stills
 printf 'format_version = 2\n\n[[package]]\nid = "tr2.hd-textures"\nversion = "1.0.0"\n\n[[feature]]\npackage_id = "tr2.hd-textures"\nid = "hd-textures"\nenabled = true\n' > build-release/mods/state.toml
