@@ -2,7 +2,7 @@
 
 <p align="center">
   <b>Lara Croft's second adventure, PlayStation version, running as a native program on your computer.</b><br>
-  Original speed, the music of the disc, no BIOS to find. Built from <i>your own</i> disc.
+  Original speed, the music of the disc, HD textures made on your computer, no BIOS to find. Built from <i>your own</i> disc.
 </p>
 
 <p align="center">
@@ -29,9 +29,9 @@
 
 <div align="center">
 
-| <img src="docs/readme/start.svg" width="36" height="36" alt=""> | <img src="docs/readme/resolution.svg" width="36" height="36" alt=""> | <img src="docs/readme/speed.svg" width="36" height="36" alt=""> | <img src="docs/readme/played.svg" width="36" height="36" alt=""> |
-|:---:|:---:|:---:|:---:|
-| **No BIOS to find** | **High resolution** | **Original speed** | **Music from your disc** |
+| <img src="docs/readme/start.svg" width="36" height="36" alt=""> | <img src="docs/readme/hd.svg" width="36" height="36" alt=""> | <img src="docs/readme/resolution.svg" width="36" height="36" alt=""> | <img src="docs/readme/speed.svg" width="36" height="36" alt=""> | <img src="docs/readme/played.svg" width="36" height="36" alt=""> |
+|:---:|:---:|:---:|:---:|:---:|
+| **No BIOS to find** | **HD textures** | **High resolution** | **Original speed** | **Music from your disc** |
 
 </div>
 
@@ -77,14 +77,15 @@
 | | | |
 |---|---|---|
 | <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Levels** | The Great Wall was walked by a script. To test its end, Lara was moved to the exit by a memory write (not a player's walk): the statistics, the save screen, the loading and Venice follow. No level was played through, and the other levels are not tested |
-| <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | The original speed of the American disc (60 fields a second), measured during 30 minutes in the first level on a Mac mini |
-| <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **Sound** | Music from the disc's own tracks, at the volume the game sets, and sound effects; no gap in those 30 minutes |
+| <img src="docs/readme/i-hd.svg" width="24" height="24" alt=""> | **HD textures** | On by the launcher's switch: the textures of the levels, the screens and the menus, four times larger, made on your computer from your disc in two passes (about 3 minutes, 1.5 GB). Standing at the start of the Great Wall they replace 86 % of the textured draws; in Lara's house 60 %, and why not more is not explained yet. Films, the backdrops of the start menu and the anti-piracy screen keep their original pictures. The game then takes up to 1.3 GB of memory |
+| <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | The original speed of the American disc (60 fields a second), measured during 20 minutes in the first level with HD textures on, on a Mac mini |
+| <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **Sound** | Music from the disc's own tracks, at the volume the game sets, and sound effects; no gap in those 20 minutes |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **Memory card** | A game saved from the inventory, then loaded after a restart |
 | <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Languages** | The American disc, in English. The French disc is not supported yet |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS is built in |
 
 This is an **early version**. A script played it on macOS (Apple Silicon); no person has played it yet, and a real controller, Windows and Linux
-are not tested. HD textures are not in this version: they are planned for 0.2.0. [NOTES.md](NOTES.md) has every check with its figures. Tell us how
+are not tested. [NOTES.md](NOTES.md) has every check with its figures. Tell us how
 far you get: [open an issue](https://github.com/BenGlut/TombRaider2Recomp/issues) with your system and the place in the game.
 
 ## Play in four steps
@@ -133,6 +134,10 @@ sudo apt install build-essential cmake ninja-build pkg-config python3 zlib1g-dev
 3. Click **Generate & rebuild…** and wait. The game is built on your computer.
 4. The launcher opens by itself. Click **Confirm BIOS and Disc**, then **▶ PLAY**.
 
+**HD textures:** in the launcher's **Mods** page, turn on **HD Textures (from your disc)**, then press **▶ PLAY**: the pack is made once, with a
+progress bar. The second pass needs a graphics card with Vulkan or Metal and downloads Real-ESRGAN once (about 50 MB). Play at an internal
+resolution of 4x or more.
+
 Your saves are the memory card files in the folder you unzipped: in **`saves`**, or in **`build-release/saves`** if you changed settings in the
 setup window. Keep a copy of them before you change version.
 
@@ -142,6 +147,10 @@ setup window. Keep a copy of them before you change version.
 > ```bash
 > xattr -dr com.apple.quarantine ~/Documents/TombRaider2
 > ```
+
+**To update:** close the game, unzip the new kit over the same folder and replace the files, then open **`Tomb_Raider_II`**: the window names the
+version it found. Click **Generate & rebuild** again; it compiles the whole game again (some minutes). Your memory cards and settings stay. If you
+moved or renamed the folder after installing it, unzip into a new one and copy your `saves` folder into it.
 
 ## Controls
 
@@ -163,6 +172,12 @@ Every key can be changed in the launcher's **Controller** page. At the title scr
 Game**: press Right for **New Game**.
 
 ## Troubleshooting
+
+<details>
+<summary><b>I switched HD textures on during a game and nothing changed</b></summary>
+
+The textures are taken when a level loads: load your save again, or restart the game.
+</details>
 
 <details>
 <summary><b>The build does not accept my disc</b></summary>
@@ -216,7 +231,8 @@ saves.
 | Path | Contents |
 |---|---|
 | `game.toml`, `seeds/` | Configuration of the game and list of its functions |
-| `tools/` | Checks, the scripts that play the game |
+| `mods/` | The HD textures switch |
+| `tools/` | Checks, the scripts that play the game, the texture maker |
 | `packaging/`, `scripts/` | How the kits are made |
 | `psxrecomp/`, `recomp-ui/` | Framework submodules |
 | [`NOTES.md`](NOTES.md) | How the game works and what was tested |

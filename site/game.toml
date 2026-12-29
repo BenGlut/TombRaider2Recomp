@@ -28,7 +28,7 @@ linux = ["cmake", "ninja", "python3 (3.11 or newer)", "gcc/g++ or clang", "devel
 
 [build]
 time = "about 2 minutes"
-memory = "about 200 MB while playing"
+memory = "about 200 MB while playing, up to 1.3 GB with HD textures"
 measured_on = "Mac mini M4"
 
 [systems]
@@ -37,13 +37,13 @@ windows = "built"
 linux = "built"
 
 [hd]
-method = "none"
-switch = ""
-command = ""
-ai_pass = false
-time = ""
-size = ""
-needs = []
+method = "switch"
+switch = "HD Textures (from your disc)"
+command = "python3 tools/assets/tr2_hdpack.py \"path/to/your disc.cue\" --out build-release/mods/texture-packs/SLUS-00437-dualpass --ai"
+ai_pass = true
+time = "about 3 minutes on a Mac mini M4"
+size = "about 1.5 GB"
+needs = ["OpenGL", "internal resolution 4x or more", "a graphics card with Vulkan or Metal for the second pass"]
 
 [[adds]]
 id = "computer"
@@ -56,6 +56,10 @@ text = "A free BIOS comes with the kit: no PlayStation BIOS is needed"
 [[adds]]
 id = "screen"
 text = "The game drawn at up to four times the console's resolution"
+
+[[adds]]
+id = "hd"
+text = "HD textures made on your computer from your own disc, four times larger"
 
 [[controls]]
 pad = "D-pad"
@@ -103,7 +107,7 @@ state = "Walked by a script; its end tested by moving Lara to the exit (a memory
 
 [[status]]
 area = "Speed and sound"
-state = "30 minutes in the first level: full speed, no sound gap"
+state = "20 minutes in the first level with HD textures: full speed, no sound gap"
 
 [[status]]
 area = "Memory card"
@@ -115,7 +119,7 @@ state = "Venice, the second level, loads and starts; none of the others is teste
 
 [[status]]
 area = "HD textures"
-state = "Not in this version"
+state = "Levels, screens and menus, counted in the running game; films and the start menu's backdrops keep their original pictures"
 
 [[known_issues]]
 text = "Early version: no person has played it, and a real controller is not tested."
