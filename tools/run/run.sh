@@ -3,6 +3,7 @@
 # A game run is heavy: tools/heavy_lock.sh tombraider2-first tools/run/run.sh build-release tools/run/first_run.py
 # Started over SSH the game may get no window: it is then started again with --headless. The pictures come from the game's video memory, and it runs
 # as fast as it can: no speed measured there counts. GAME_WINDOW=--headless asks for that at once.
+# LNG_SCRIPT set: the launcher is shown (hidden window) and runs it; its Play makes what a mod needs first (the HD pack), so the wait is long.
 # PSX_VSYNC=0: with the screen of the computer asleep, a picture that waits for the screen never comes and the game stops after a few frames.
 # PSX_X_INPUT_INJECT_FULL=1: the script may plug the pads in; without it a computer with no pad gives the game none.
 source "$(dirname "$0")/env.sh"; DIR="$1"; SCRIPT="$2"; shift 2; rm -rf logs/shots logs/walk; mkdir -p logs/shots saves-test
@@ -23,9 +24,11 @@ restore() { [ -n "$MUTED" ] || return 0; if [ -f logs/settings.before ]; then mv
 CUE="$(ls ISO/*.cue | head -1)"; G=""; trap '[ -n "$G" ] && { kill $G 2>/dev/null; wait $G 2>/dev/null; }; restore' EXIT
 start() {                                   # 0 = the game runs and its debug server listens
   echo "window: $1"
-  ( cd "$DIR" && exec ./Tomb_Raider_II --no-launcher "$1" --game game.toml --disc "$W/$CUE" --memcard-dir "$W/saves-test" --debug-port $TR2_PORT ) > logs/game.log 2>&1 &
+  local how="--no-launcher $1" tries=120
+  [ -n "${LNG_SCRIPT:-}" ] && { how=""; tries=1800; export LNG_TEST_HIDDEN=1 PSX_HIDDEN_WINDOW=1 LNG_FORCE_USABLE_BOUNDS=1920x1080; }
+  ( cd "$DIR" && exec ./Tomb_Raider_II $how --game game.toml --disc "$W/$CUE" --memcard-dir "$W/saves-test" --debug-port $TR2_PORT ) > logs/game.log 2>&1 &
   G=$!
-  for _ in $(seq 120); do listening && return 0; kill -0 $G 2>/dev/null || return 1; sleep 0.5; done
+  for _ in $(seq $tries); do listening && return 0; kill -0 $G 2>/dev/null || return 1; sleep 0.5; done
   return 1
 }
 MODE="${GAME_WINDOW:---hidden-window}"
