@@ -95,9 +95,9 @@ underruns 0. New Game and saving were not played again on this engine.
 Branch `work-0.2.0`. `tools/assets/tr2_hdpack.py` reads the level textures, the screen pictures (PIX, PIXUS) and the start menu's pictures
 (MENU.FF); `tools/run/hd.sh` builds the pack and counts it (figures and what is left out: `docs/hd-coverage.json`).
 
-The engine must have commit cca5b80d ("a see-through primitive takes the game's texel bit when its picture is named without ST"): without it
-Lara's shadow is solid black with the pack on. It is on the local branch `hd-semi-native-stp` in `psxrecomp/`, not pushed; `framework_pins.txt`
-moves when it is in kit-common. Shadow against the floor in Lara's Home (2026-12-29, JARVIS): 0.45 with and without the pack, 0.02 before.
+The engine is branch `tombraider2-20261229` of BenGlut/psxrecomp (`framework_pins.txt`): without its commit cca5b80d ("a see-through primitive
+takes the game's texel bit when its picture is named without ST") Lara's shadow is solid black with the pack on. Shadow against the floor in Lara's
+Home (2026-12-29, JARVIS): 0.45 with and without the pack, 0.02 before. It also has fa0eea8d (a texture page past the right edge of VRAM).
 
 With the pack on (2026-12-29, JARVIS, hidden window): 20 minutes in The Great Wall with a new player's video settings and the computer's sound
 device at volume 0, 59.99 to 60.01 VBlanks a second in every minute, 0 sound gaps, the device took 1202 s of sound in 1202 s, `miss_total` 0,
