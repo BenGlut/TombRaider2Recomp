@@ -2,7 +2,7 @@
 
 Written by a script before each commit (format 2); do not edit. A better line here = a better first sentence in the file.
 
-Version 0.2.0. psxrecomp fa0eea8db5; recomp-ui c40e9d59d1
+Version 0.3.0. psxrecomp 1acccd5cf4; recomp-ui c40e9d59d1
 
 ## Editions of the disc: one program each
 | serial | disc | DISC | configuration | load | entry | code size | known functions | generated in | md5 of track 1 |
@@ -38,7 +38,7 @@ Version 0.2.0. psxrecomp fa0eea8db5; recomp-ui c40e9d59d1
 - `manifest.toml`
 
 ## packaging/release
-- `RELEASE_NOTES.md`: Tomb Raider II Recompiled 0.2.0
+- `RELEASE_NOTES.md`: Tomb Raider II Recompiled 0.3.0
 
 ## scripts
 - `package_setup_kit.sh`: Self-compile kit (setup host, no game code) for Tomb Raider II Recompiled.
@@ -49,6 +49,7 @@ Version 0.2.0. psxrecomp fa0eea8db5; recomp-ui c40e9d59d1
 ## tools
 - `checks.py`: [folder]: quick checks of a game repository, without a build and without game data.
 - `heavy_lock.sh`: shared from the notes folder (shared/heavy_lock.sh), v7: a queue inside the same queue does not block, a priority is a head start, three hours for 1, ...
+- `strip_setup_test_data.py`: Remove memory-card and save-state data from player setup kits.
 
 ## tools/assets
 - `dualpass.py` [source --out --ai --gpu --ai-cache --directml --launcher --jobs]: "DualPass HD", one tool for every game.
@@ -69,6 +70,8 @@ Version 0.2.0. psxrecomp fa0eea8db5; recomp-ui c40e9d59d1
 - `generate.sh`: the game's C from the owner's disc (ISO/).
 - `hd.sh`: make the HD pack (both passes) in the build folder, switch the mod on, play the two routes of hd_scenes*.py and count the draws replaced (rule C29). ...
 - `hd_check.py`: A kit's HD switch, on: New Game, then the draws of the first level that take a picture of the pack (kit_trial.sh).
+- `hd_miss.py`: home|wall <disc.cue>: which textured primitives of a few frames find no picture of the pack, and why.
+- `hd_miss.sh`: which textured draws find no HD picture, in Lara's Home and The Great Wall (hd_miss.py, the measure build, IR 1x is enough)
 - `hd_scenes.py`: the draws replaced by HD pictures, scene by scene, for docs/hd-coverage.json (rule C29).
 - `hd_scenes2.py`: the second half of hd_scenes.py, in a new start: New Game and The Great Wall (scenes added to logs/hd-scenes.json).
 - `home.sh`: with the measure build, the 15-second take in Lara's Home at 4x (its pictures turned into JPEG at once).
@@ -132,4 +135,4 @@ A line `{1: a, 2: b}[DISC]` gives the address in each edition of the table above
 - `NOTES.md`
   - 9: - Serial SLUS-00437, volume TOMB_RAIDER_2. Program SLUS_004.37: load 0x80010000, entry 0x80013D6C, size 0x5800.
   - 17: - `MAIN.EXE`: 0x80018000, size 0x37000. It starts `cdrom:\TOMB2.EXE` with BIOS `LoadExec`.
-  - 142: write: a shortcut of the test, not the player's walk (her item found at 0x8019cf64, room number 28 bytes before her position). The statistics of
+  - 151: write: a shortcut of the test, not the player's walk (her item found at 0x8019cf64, room number 28 bytes before her position). The statistics of

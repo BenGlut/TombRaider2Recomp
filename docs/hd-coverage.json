@@ -1,18 +1,18 @@
 {
- "version": "0.2.0",
- "where": "build of work-0.2.0 with engine fa0eea8d on a Mac mini M4, macOS, pack of 49,979 names (pack version 5), tools/run/hd.sh (routes hd_scenes.py and hd_scenes2.py)",
+ "version": "0.3.0",
+ "where": "build of work-0.2.0 with engine 1acccd5c on a Mac mini M4, macOS, pack of 83,453 names (pack version 6), tools/run/hd.sh (routes hd_scenes.py and hd_scenes2.py)",
  "counter": "applied_draws",
  "scenes": {
   "start, company pictures": [
-   3290,
-   4606
+   3060,
+   4284
   ],
   "films": [
    914,
    1056
   ],
   "title and ring": [
-   466658,
+   466670,
    470164
   ],
   "menu, Lara's Home entry": [
@@ -20,20 +20,20 @@
    64988
   ],
   "Lara's Home, loading": [
-   149829,
+   238749,
    242414
   ],
   "Lara's Home, standing": [
-   383924,
-   644562
+   639147,
+   646001
   ],
   "Lara's Home, walking": [
-   166651,
-   245705
+   240348,
+   242018
   ],
   "Lara's Home, inventory": [
-   84120,
-   89411
+   84124,
+   89387
   ],
   "passport": [
    66326,
@@ -44,20 +44,20 @@
    93997
   ],
   "Great Wall, start and film": [
-   382808,
+   430488,
    434776
   ],
   "Great Wall, standing": [
-   164186,
+   189986,
    191560
   ],
   "Great Wall, inventory": [
-   160531,
-   347382
+   160166,
+   346742
   ],
   "Great Wall, running and firing": [
-   424660,
-   505457
+   503530,
+   505511
   ]
  },
  "files": {
@@ -73,10 +73,10 @@
   "one 256x240 16-bit page dumped by the game (texpage-C16-F806A58E9141500F) matches no picture of the disc at any offset tried",
   "in the inventory, the dimmed picture of the game behind the items is the console's own screen, not a texture",
   "faces filled with a single texel: a flat colour, nothing to redraw",
-  "draws with no record in the pack: in Lara's Home 30 to 40 percent of the textured draws; a run that dumped every texture down to 1x1 found 166 of 169 in the pack, the other 3 being 32x8, 4x1 and 32x8 dots, so these draws are not explained yet"
+  "under 1 percent of the level's draws: palettes that are in no level file (built by the game while it runs), and one 8x8 face whose record stands in a run too short for the tool"
  ],
  "passes": {
-  "both": 49979,
+  "both": 83453,
   "first_only": 0,
   "original": 0,
   "why": ""

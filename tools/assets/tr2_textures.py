@@ -5,6 +5,8 @@ colours, stored as the game sends them to the video memory: 64 x 256 words), a u
 the tables of 16-byte records, as in the first Tomb Raider:
   a face of the level or of a model: (u0 v0, palette) (u1 v1, page) (u2 v2, -) (u3 v3, kind); a triangle's fourth pair means nothing,
   a sprite:                          (left top right bottom, four s16) (palette, page) (u0 v0 u1 v1).
+Far away the game draws a face with the half size copy of its texture, which no record names: at (128 + u/2, 128 + v/2) of the same page, with the
+same palette (far()).
 
 The full screen pictures (PIX/*.RAW, PIXUS/*.RAW: title, legal text, loading, credits) are packed; unpack() is the game's own routine
 (TOMB2.EXE, 0x63720) and gives 384 x 256 dots of 15 bits, of which the screen shows the 240 lines from the ninth."""
@@ -75,6 +77,11 @@ def sprite(d, o, pages, palettes):
     if page >= pages or clut >= palettes or not (l < r and t < b and u0 < u1 and v0 < v1) or r - l > 1024 or b - t > 1024: return None
     return page, clut, [(u0, v0, u1, v1)]
 
+def far(box):
+    """where the half size copy of a rectangle of a page lies, or None for a rectangle that is itself among the copies"""
+    u0, v0, u1, v1 = box
+    return None if u0 >= 128 and v0 >= 128 else (128 + u0 // 2, 128 + v0 // 2, 128 + u1 // 2, 128 + v1 // 2)
+
 def tables(d, start, parse, least, *limits):
     """every record of the runs of at least `least` records that parse: the tables have no fixed place"""
     for phase in range(0, 16, 2):
@@ -104,6 +111,7 @@ def textures(disc, progress=lambda done, total: None):
         # the title's objects have a few faces each, far apart: no run of them to wait for there
         for parse, least in ((face, 1), (sprite, 1)) if path.upper().endswith('TITLE.PSX') else ((face, 40), (sprite, 12)):
             for page, clut, boxes in tables(data, start, parse, least, len(pages), len(cluts) // 32):
+                if parse is face: boxes = boxes + [b for b in map(far, boxes) if b]
                 for u0, v0, u1, v1 in boxes:
                     x = u0 // 4 * 4; w = (u1 // 4 + 1) * 4 - x; y = v0; h = v1 + 1 - y
                     if w < 4 or h < 2: continue

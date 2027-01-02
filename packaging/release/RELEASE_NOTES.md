@@ -1,15 +1,14 @@
-# Tomb Raider II Recompiled 0.2.0
+# Tomb Raider II Recompiled 0.3.0
 
-New: **HD textures**, made on your computer from your own disc. In the launcher's Mods page, turn on **HD Textures (from your disc)** and press
-Play: the pack is made once (about 3 minutes on a Mac mini M4, 1.5 GB), with a progress bar.
+New: **HD textures now reach the far walls.** The game draws what is far from Lara with half size copies of its textures; they were missing from
+the HD pack. In Lara's house the pack now replaces 99 % of the textured draws (60 % in 0.2.0), at the start of the Great Wall 99 % (86 %).
 
-- Levels, screens and menus, four times larger, in two passes: a clean-up that rounds the outlines, then an AI that smooths them (graphics card
-  with Vulkan or Metal; Real-ESRGAN is downloaded once, about 50 MB).
-- Films, the backdrops of the start menu and the anti-piracy screen keep their original pictures. Not every draw is replaced: in Lara's house a
-  third of the textured draws stay as they were.
+- HD textures are made on your computer from your own disc: in the launcher's Mods page, turn on **HD Textures (from your disc)** and press
+  Play. The pack is made once (about 4 minutes on a Mac mini M4, 1.9 GB; graphics card with Vulkan or Metal for the AI pass).
+- Films, the backdrops of the start menu and the anti-piracy screen keep their original pictures.
 - With HD textures the game takes up to 1.3 GB of memory.
-- The console's dithering pattern is now off (its dots covered the textures); Display > Dithering in the game's menu brings it back.
-- To update from 0.1.0: unzip the new kit over the same folder, open the game and click **Generate & rebuild** again. Your saves stay.
+- To update from 0.1.0 or 0.2.0: unzip the new kit over the same folder, open the game and click **Generate & rebuild** again. Your saves and
+  settings stay; a pack made by 0.2.0 is made again.
 
 Early version, played by a script on macOS: the end of the first level was tested by moving Lara to the exit with a memory write (statistics, save
 screen and Venice follow); the other levels are not tested. The French disc is not supported yet.

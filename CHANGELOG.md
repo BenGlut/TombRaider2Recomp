@@ -2,6 +2,13 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.3.0 - 2027-01-02
+
+- HD textures: the walls and objects far from Lara are in HD too. The game draws them with half size copies of the textures, which the pack did
+  not hold. In Lara's house the pack now replaces 99 % of the textured draws (60 % before), at the start of the Great Wall 99 % (86 % before).
+  The pack is made again at the first Play with HD textures on (about 4 minutes on a Mac mini M4, 1.9 GB).
+- Framework: brought up to date (sound, drawing and Windows set-up corrections); the setup kits carry no memory card of the framework's tests.
+
 ## 0.2.0 - 2026-12-29
 
 - HD textures, made on your computer from your own disc: levels, screens and menus, four times larger, in two passes (a clean-up, then an AI).

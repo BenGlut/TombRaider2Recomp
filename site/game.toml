@@ -41,8 +41,8 @@ method = "switch"
 switch = "HD Textures (from your disc)"
 command = "python3 tools/assets/tr2_hdpack.py \"path/to/your disc.cue\" --out build-release/mods/texture-packs/SLUS-00437-dualpass --ai"
 ai_pass = true
-time = "about 3 minutes on a Mac mini M4"
-size = "about 1.5 GB"
+time = "about 4 minutes on a Mac mini M4"
+size = "about 1.9 GB"
 needs = ["OpenGL", "internal resolution 4x or more", "a graphics card with Vulkan or Metal for the second pass"]
 
 [[adds]]

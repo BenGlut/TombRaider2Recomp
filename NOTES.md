@@ -90,6 +90,15 @@ Rebuilt (generate + build, exit 0), then the load route from the same test card:
 between two readings 2140 VBlanks apart: interpreted instructions unchanged (410,428,366), miss_total 0, cd_in audible 4,052,682 -> 5,421,128,
 underruns 0. New Game and saving were not played again on this engine.
 
+## 0.3.0: the half size textures (2027-01-02)
+
+`tools/run/hd_miss.py` (measure build) lists the textured primitives of a few frames that find no picture. In 0.2.0 most of them were 32 x 32
+boxes in the lower right quarter of a page: far away the game draws a face with the half size copy of its texture at (128 + u/2, 128 + v/2) of
+the same page and palette, which no record of the level names. `tr2_textures.far()` adds them: 49,934 -> 83,453 names (pack version 6).
+
+Counted with `tools/run/hd.sh` on a Mac mini M4 (engine 1acccd5c), applied / textured draws: Lara's Home standing 99 % (0.2.0: 60 %), walking 99 %
+(68 %), loading 98 % (62 %), The Great Wall standing 99 % (86 %), running and firing 100 % (84 %). The pack took 225 s, 1.9 GB.
+
 ## HD textures: 0.2.0
 
 Branch `work-0.2.0`. `tools/assets/tr2_hdpack.py` reads the level textures, the screen pictures (PIX, PIXUS) and the start menu's pictures
