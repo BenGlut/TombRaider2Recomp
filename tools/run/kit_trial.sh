@@ -2,7 +2,8 @@
 # kit_trial.sh play|soak|update: a new player's first day with the macOS kit of dist/ (FARM.md 4c, rule C80). The zip is unpacked into an empty folder, the
 # game is set up from the disc with the two commands the setup window runs, and the kit's own program is played.
 #   play  New Game, The Great Wall, a save; a new start, the save loaded; HD switched on, the pack made by the launcher's Play
-#   update  the kit of dist-old/ installed, the kit of dist/ unzipped over it: the setup asks to rebuild, and the new program is built (rule C53)
+#   update  the kit of dist-old/ installed, a save, settings and HD made; the kit of dist/ unzipped over it: the setup asks to rebuild, the player's
+#           files stay, the old save loads, and HD is counted before and after on the same route (rules C53, C78)
 #   soak  20 minutes of play in The Great Wall, HD on, with the computer's sound device (volume 0), at a new player's video settings
 # Each mode has its own folder (work/trial-<mode>) and port. Reports and pictures: logs/trial-<mode>/.
 P="$(cd "$(dirname "$0")/../.." && pwd)"; MODE="${1:-play}"; T="$P/work/trial-$MODE"; OUT="$P/logs/trial-$MODE"
@@ -31,17 +32,29 @@ hd_on() {   # the upscaler this computer has (a player's Play downloads it) and 
 }
 run() { n=$1; shift; "$@" > "$OUT/$n.txt" 2>&1; rc=$?; echo "$n: exit $rc"; [ $rc = 0 ] || { bad=1; grep -E "FAIL|Traceback|rror" "$OUT/$n.txt" | head -8; }
   rm -rf "$OUT/$n-pictures"; cp -R "$W/logs/walk" "$OUT/$n-pictures" 2>/dev/null || cp -R "$W/logs/shots" "$OUT/$n-pictures"; return $rc; }
-if [ "$MODE" = update ]; then
-  fix='native!=0 ? (native>>15)&1 : 1'                       # a line of the engine's shader that only the new engine has
+if [ "$MODE" = update ]; then           # the public kit with a save, settings and HD; the new kit over it (rules C53, C78)
+  ROUTE_SAVE="1500 CROSS 600 START 600 START 600 1200 LEFT 200 CROSS 200 RIGHT 200 CROSS 600 START 900 900 sound UP:120 200 SELECT 200 DOWN 200 CROSS 200 RIGHT 200 CROSS 300 CROSS 300 UP 100 CROSS 300 600 sound"
+  ROUTE_LOAD="1500 CROSS 600 START 600 START 600 1200 LEFT 200 CROSS 200 CROSS 300 CROSS 300 CROSS 900 900 sound UP:120 200 600 sound"
+  hd_count() { run "$1" env PLAYER_VIDEO=1 LNG_SCRIPT="wait:60;view:mods;wait:120;play" "$W/tools/run/run.sh" "$R/build-release" "$W/tools/run/hd_check.py"
+    echo "$1: $(grep -h '^applied_draws' "$OUT/$1.txt") | pack: $(head -1 "$R/build-release/mods/texture-packs/SLUS-00437-dualpass/status.txt")"; }
+  run save env PLAYER_VIDEO=1 "$W/tools/run/run.sh" "$R/build-release" "$W/tools/run/walk.py" "$ROUTE_SAVE"
+  LC_ALL=C grep -aq 'BASLUS-00437TOMB2' "$W/saves-test/card1.mcd" || { echo "FAILED: the old program made no save"; bad=1; }
+  hd_on; hd_count hd-before
+  mkdir -p "$R/build-release/saves"; cp "$W/saves-test/card1.mcd" "$R/build-release/saves/card1.mcd"
+  [ -f "$R/build-release/settings.toml" ] || printf '[audio]\nvolume = 70\n' > "$R/build-release/settings.toml"
+  mine() { ( cd "$R/build-release" && shasum saves/card1.mcd settings.toml mods/state.toml ); }; mine > "$OUT/mine.before"
   unzip -qo "$NEW" -d "$T/kit" || exit 1
   root() {                                                   # the program the player opens, for 20 s
     ( cd "$R" && exec env LNG_TEST_HIDDEN=1 PSX_HIDDEN_WINDOW=1 SDL_AUDIO_DRIVER=dummy ./Tomb_Raider_II ) > "$OUT/$1.txt" 2>&1 & G=$!
     sleep 20; kill $G 2>/dev/null; wait $G 2>/dev/null; pkill -f "$R/" 2>/dev/null; grep -h "codegen_setup:" "$OUT/$1.txt" || echo "(no update message)"; }
   root over; grep -q "codegen_setup: This folder holds version" "$OUT/over.txt" || { echo "FAILED: the old game would start without a word"; bad=1; }
-  LC_ALL=C grep -aqF "$fix" "$R/build-release/Tomb_Raider_II" && { echo "FAILED: the old program already has the new engine"; bad=1; }
   setup
-  LC_ALL=C grep -aqF "$fix" "$R/build-release/Tomb_Raider_II" && echo "the new engine is in the program" || { echo "FAILED: the old engine is still in the program"; bad=1; }
+  [ "$(cat "$R/build-release/psx_game_version.txt")" = "$(cat "$P/VERSION")" ] || { echo "FAILED: the program is not $(cat "$P/VERSION")"; bad=1; }
+  mine > "$OUT/mine.after"; cmp -s "$OUT/mine.before" "$OUT/mine.after" && echo "card, settings and mod switch unchanged" || { echo "FAILED: the update changed the player's files"; diff "$OUT/mine.before" "$OUT/mine.after"; bad=1; }
   root after; grep -q "codegen_setup:" "$OUT/after.txt" && { echo "FAILED: the update is asked again"; bad=1; }
+  cp "$R/build-release/saves/card1.mcd" "$W/saves-test/card1.mcd"
+  run load env PLAYER_VIDEO=1 "$W/tools/run/run.sh" "$R/build-release" "$W/tools/run/walk.py" "$ROUTE_LOAD"
+  hd_count hd-after
 elif [ "$MODE" = play ]; then
   run save env PLAYER_VIDEO=1 "$W/tools/run/run.sh" "$R/build-release" "$W/tools/run/walk.py" "1500 CROSS 600 START 600 START 600 1200 LEFT 200 CROSS 200 RIGHT 200 CROSS 600 START 900 900 sound UP:120 200 SELECT 200 DOWN 200 CROSS 200 RIGHT 200 CROSS 300 CROSS 300 UP 100 CROSS 300 600 sound"
   grep -h "^cd stat" "$OUT/save.txt"
