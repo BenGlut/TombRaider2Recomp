@@ -99,6 +99,16 @@ the same page and palette, which no record of the level names. `tr2_textures.far
 Counted with `tools/run/hd.sh` on a Mac mini M4 (engine 1acccd5c), applied / textured draws: Lara's Home standing 99 % (0.2.0: 60 %), walking 99 %
 (68 %), loading 98 % (62 %), The Great Wall standing 99 % (86 %), running and firing 100 % (84 %). The pack took 225 s, 1.9 GB.
 
+## 0.3.0, the kit trials (2027-01-02, run 53291334339, commit 62bf943; the release kits of 336cfeb differ by two comments)
+
+- macOS update over the public 0.2.0 (`kit_trial.sh update`, JARVIS): card, settings and mod switch unchanged, the old save loads, the pack is made
+  again (49,934 -> 83,453 pictures); at the start of the Great Wall 1,038,450 / 1,097,336 draws before, 1,085,597 / 1,096,613 after.
+- Speed and sound, one minute (run 53284188258): 59.98 VBlanks a second, 0 gaps, 60 s of sound in 60 s, miss_total 0.
+- Windows (R2D2): built (generate 65 s, build 75 s), title, Lara's Home, a run. Speed and sound not measured.
+- Linux (Docker, x86-64, run 53284188258): built from the kit. `linux_kit.sh` says "the code is not compiled": this disc's start screen waits
+  for a button, and macOS compiles nothing there either. A run that presses the buttons: 35,511 VBlanks, 2 code files in `cache/`, 93.4 % of the
+  guest instructions native, none interpreted after the title menu was reached. It stayed on the title menu: no level was played on Linux.
+
 ## HD textures: 0.2.0
 
 Branch `work-0.2.0`. `tools/assets/tr2_hdpack.py` reads the level textures, the screen pictures (PIX, PIXUS) and the start menu's pictures

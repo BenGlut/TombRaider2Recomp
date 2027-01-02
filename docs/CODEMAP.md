@@ -138,4 +138,4 @@ A line `{1: a, 2: b}[DISC]` gives the address in each edition of the table above
 - `NOTES.md`
   - 9: - Serial SLUS-00437, volume TOMB_RAIDER_2. Program SLUS_004.37: load 0x80010000, entry 0x80013D6C, size 0x5800.
   - 17: - `MAIN.EXE`: 0x80018000, size 0x37000. It starts `cdrom:\TOMB2.EXE` with BIOS `LoadExec`.
-  - 151: write: a shortcut of the test, not the player's walk (her item found at 0x8019cf64, room number 28 bytes before her position). The statistics of
+  - 161: write: a shortcut of the test, not the player's walk (her item found at 0x8019cf64, room number 28 bytes before her position). The statistics of
